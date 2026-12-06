@@ -32,6 +32,10 @@ export const menu = [
     script: 'promo/render.mjs',
   },
   {
+    label: 'Reel · render Remotion campaign reel (EN+ID, free)',
+    script: 'reel/render.mjs',
+  },
+  {
     label: 'Promo · narrator VO (EN+ID)',
     script: 'promo/voice.mjs',
     paid: true,

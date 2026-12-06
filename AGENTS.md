@@ -44,7 +44,7 @@ Instructions for AI agents working in this folder. `README.md` has the setup, la
 
 ## Conventions
 
-- Scripts are Node ES modules (`.mjs`) with no dependencies beyond Playwright (linked from the app repo) and ffmpeg. Keep comments short and about why. Coba Lagi's renders are bash with headless Chrome and ffmpeg, run through `render.mjs`.
+- Scripts are Node ES modules (`.mjs`) with no dependencies beyond Playwright (linked from the app repo) and ffmpeg. Exception: `krida/reel/` is a Remotion project with its own `package.json`; its `prepare.mjs` fills `public/` from the app repo and `krida/out/`, so no media is committed. Keep comments short and about why. Coba Lagi's renders are bash with headless Chrome and ffmpeg, run through `render.mjs`.
 - One folder per project; helpers more than one project can use go in `shared/`.
 - Marketing agent skills live in `.agents/skills/` here (canonical). Reuse them from every app: symlink `~/.cursor/skills/<name>` and each app's `.agents/skills/<name>` / `.cursor/skills/<name>` to this folder — do not copy the skill into app repos.
 - Store screenshots: skill `app-store-screenshots`; one shared editor at `store-screenshots/` (peer of `web/`), not under each app. Scaffold and edit there; never inside an app repo. Editing stays Mac-local (`npm run studio`).

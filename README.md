@@ -10,7 +10,7 @@ Cloud-first home for marketing every app, money/growth snapshots, and an ops con
 | `.agents/skills/` | Canonical marketing agent skills (reuse via `~/.cursor/skills/` + per-app symlinks). `app-store-screenshots` scaffolds the shared editor in `store-screenshots/`. |
 | `bedug/` | Bedug's notification sounds (app repo: `../project_bedug_flutter`). |
 | `store-screenshots/` | Shared App Store / Play screenshot editor for every app (skill `app-store-screenshots`). Peer of `web/`, not under each app folder. Locally it runs with the web UI via `npm run studio` (Screenshots tab). |
-| `krida/` | Krida's in-game sounds, voice lines and music (app repo: `../project-krida-kmp`). |
+| `krida/` | Krida's in-game sounds, voice lines and music, promo videos and the Remotion campaign reel (app repo: `../project-krida-kmp`). |
 | `bilahaksara/` | Bilah Aksara in-game beds, SFX and short VO for Godot (app repo: `../project-bilahaksara-godot`). |
 | `catatsaja/` | Catat Saja promo videos (app repo: `../project-catatsaja-reactrouter`). |
 | `cobalagi/` | Coba Lagi promo videos (app repo: `../project_cobalagi_flutter`). |
@@ -139,6 +139,7 @@ The congklak game's sounds (made 2026-11-07, 487 credits in all, about 430 of th
 npm start                                   # Krida sounds + shared screenshot editor
 npm run studio                              # web + editor; Screenshots tab at :4173
 node krida/scripts/export.mjs [--dry-run]   # free while everything is cached
+node krida/reel/render.mjs [id|en]          # Remotion campaign reel → krida/out/reel/ (free)
 node krida/scripts/install-audio.mjs        # copy out/*.m4a into the app repo
 node store-screenshots/scripts/dev.mjs      # editor only at http://127.0.0.1:3456/
 ```
