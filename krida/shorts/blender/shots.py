@@ -5,7 +5,8 @@
 # Phone screens play the real Balok recordings, cut to the timeline; mouths
 # follow the loudness of the voice files.
 #   blender -b -P krida/shorts/blender/shots.py -- <out dir> [--preview] [--still]
-# --preview renders 540x960 with few samples; --still renders one frame per shot.
+# --preview renders 540x960 with few samples; --still renders one frame per shot;
+# --only=s1,s3 re-renders just those shots into an existing render.
 # Then: python3 krida/shorts/blender/animatic.py <out dir>
 
 import math
@@ -30,6 +31,8 @@ args = sys.argv[sys.argv.index("--") + 1 :] if "--" in sys.argv else []
 out = next((a for a in args if not a.startswith("--")), "/tmp/krida-shots")
 PREVIEW = "--preview" in args
 STILL = "--still" in args
+# --only s1,s3 renders just those shots, e.g. after a fix.
+ONLY = next((a.split("=", 1)[1].split(",") for a in args if a.startswith("--only=")), None)
 os.makedirs(out, exist_ok=True)
 
 FPS, SHOTS, START, END, LAST = timeline.FPS, timeline.SHOTS, timeline.START, timeline.END, timeline.LAST
@@ -304,6 +307,18 @@ poses.apply(P2, "hold_phone", s["s8"], face="sad")
 poses.apply(P2, "hold_phone", s["s8"] + 10, face="sad", head=(20, 0, 0))
 poses.apply(P2, "hold_phone", s["s8"] + 20, face="sad", head=(12, 0, 4))
 
+# Shots 1 and 3 film from P1's eyes, so P1's own head (hair included) would
+# block the screen: shrink it to nothing there. Scaling the bone leaves the
+# face keys alone.
+head = P1["rig"].pose.bones["head"]
+for f, size in ((1, 1), (s["s1"], 0.001), (s["s2"], 1), (s["s3"], 0.001), (s["s4"], 1)):
+    head.scale = (size, size, size)
+    head.keyframe_insert("scale", frame=f)
+for fc in sets._curves(P1["rig"]):
+    if fc.data_path == 'pose.bones["head"].scale':
+        for kp in fc.keyframe_points:
+            kp.interpolation = "CONSTANT"
+
 # ---- Lip sync: mouths follow each voice file, frame by frame ----------------
 for prefix, name, first, talk_face, rest_face in timeline.LINES:
     if not name:
@@ -441,6 +456,11 @@ if "--debug" in args:
 if STILL:
     render([a + (b - a) * 2 // 3 for _, a, b in SHOTS], os.path.join(out, "stills"))
     render([START["s7"] + 20], os.path.join(out, "stills-s7b"), ("s7", cams["s7b"][0]))
+elif ONLY:  # re-render some shots into an existing render
+    for name in ONLY:
+        render(range(START[name], END[name] + 1), os.path.join(out, "main"))
+        if name == "s7":
+            render(range(START["s7"], END["s7"] + 1), os.path.join(out, "s7b"), ("s7", cams["s7b"][0]))
 else:
     render(range(1, LAST + 1), os.path.join(out, "main"))
     render(range(START["s7"], END["s7"] + 1), os.path.join(out, "s7b"), ("s7", cams["s7b"][0]))

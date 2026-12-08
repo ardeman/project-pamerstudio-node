@@ -37,8 +37,8 @@ CELL = ('<svg viewBox="0 0 24 24" width="{s}" height="{s}"><g fill="{c}"><rect x
         '<rect x="18" y="3" width="3" height="17" rx="1"/></g></svg>')
 
 BASE = """<!doctype html><meta charset=utf-8><style>
-*{{box-sizing:border-box}}html,body{{margin:0;width:{w}px;height:{h}px;overflow:hidden;font-family:-apple-system,Helvetica,Arial,sans-serif}}
-.bar{{position:absolute;top:0;left:0;right:0;height:44px;display:flex;justify-content:space-between;align-items:center;padding:8px 26px 0;font-weight:600;font-size:15px}}
+*{{box-sizing:border-box}}html,body{{margin:0;width:{w}px;height:{h}px;overflow:hidden;position:relative;font-family:-apple-system,Helvetica,Arial,sans-serif}}
+.bar{{position:absolute;top:0;left:0;right:0;height:44px;display:flex;justify-content:space-between;align-items:center;padding:10px 40px 0;font-weight:600;font-size:14px}}
 </style><body style="background:{bg};color:{fg}">{body}</body>"""
 
 
