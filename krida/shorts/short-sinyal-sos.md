@@ -1,7 +1,7 @@
-# Skenario v3 (dari nol) — Krida Short: "Sinyal SOS di Rumah Nenek"
+# Skenario v3 (dari nol) — Krida Short: "Sinyal Jelek di Rumah Nenek"
 
 **Judul kerja:** Bisa mabar tanpa sinyal?
-**Format:** vertikal 9:16 · **±10,5 detik** · loop mulus
+**Format:** vertikal 9:16 · **±15,5 detik** (dialog utuh: pertanyaan P1 dan jawaban Om terdengar, shot 4 diperpanjang) · loop mulus
 **Platform:** TikTok / IG Reels / YouTube Shorts / FB Reel
 **Game di layar:** **Balok** (room nearby, 2 lalu 4 HP)
 **Bahasa:** Indonesia saja (keputusan owner, 2026-12-08: short ini tidak perlu versi Inggris)
@@ -17,7 +17,7 @@
 | # | Amati (yang lagi jalan) | Tiru (struktur yang diambil) | Modifikasi (versi Krida) |
 |---|---|---|---|
 | 1 | **"Can I play GTA 6 on my…"**: rekam layar pencarian pertanyaan absurd, lalu audio orang teriak "NO". Ramai sejak GTA 6 rilis (Nov 2026). | Buka dengan **mengetik pertanyaan**, jawabannya **teriakan "NGGAK!"**. | Pertanyaannya "bisa mabar tanpa sinyal?", teriakan direkam sendiri (suara Om dari dalam rumah). Lalu **dibantah**: ternyata bisa. Pola tetap dikenali tanpa menyebut GTA. |
-| 2 | **POV + frustrasi relate** di 3 detik pertama (hook terbaik iklan game 2026). | Teks `POV:` + situasi yang semua orang pernah alami. | "POV: tahun baru di rumah nenek, sinyal SOS." Pas momen Nataru. |
+| 2 | **POV + frustrasi relate** di 3 detik pertama (hook terbaik iklan game 2026). | Teks `POV:` + situasi yang semua orang pernah alami. | "POV: tahun baru di rumah nenek, sinyal jelek." Pas momen Nataru. |
 | 3 | **"If You Move" / hukuman yang kalah** (tantangan pasangan/teman). | Taruhan diucapkan di awal, **hukuman ditunjukkan** di akhir. | Taruhan tugas rumah, bukan uang: **"Yang kalah cuci piring."** Akhirnya: tumpukan piring makan malam keluarga. |
 | 4 | **Pass the Phone**: makin banyak orang ikut masuk frame. | **Eskalasi pemain** di tengah video. | Dua sepupu nongol: "Ikut dong!" Meja Balok jadi **4 HP**. Pemicu "tag sepupumu". |
 | 5 | **Payoff harus produk asli** (riset iklan game: hook yang janji palsu menurunkan install dan retensi). | Gameplay nyata di layar, bukan mockup. | Burst emas baris pecah **di kedua HP bersamaan**, direkam nyata + PiP dari screen recording. |
@@ -29,7 +29,7 @@ Kenapa meninggalkan konsep convertible/GTA: settingnya mahal dan asing buat peno
 
 ## Logline
 
-Tumpukan piring: siapa yang bakal nyuci? Libur tahun baru di rumah nenek, sinyal SOS. Pertanyaan "bisa mabar tanpa sinyal?" dijawab teriakan "NGGAK!". P1 membuktikan sebaliknya: mode pesawat, tanpa internet, duel Balok lawan sepupu, "yang kalah cuci piring". Dua sepupu lain ikut, meja jadi 4 HP. Sepupu kalah, nyuci piring, lalu mengetik "cara menang balok"… kamera kembali ke tumpukan piring, dan video berputar ke awal.
+Tumpukan piring: siapa yang bakal nyuci? Libur tahun baru di rumah nenek, sinyal jelek. Pertanyaan "bisa mabar tanpa sinyal?" dijawab teriakan "NGGAK!". P1 membuktikan sebaliknya: mode pesawat, tanpa internet, duel Balok lawan sepupu, "yang kalah cuci piring". Dua sepupu lain ikut, meja jadi 4 HP. Sepupu kalah, nyuci piring, lalu mengetik "cara menang balok"… kamera kembali ke tumpukan piring, dan video berputar ke awal.
 
 ## Cast
 
@@ -38,7 +38,7 @@ Tumpukan piring: siapa yang bakal nyuci? Libur tahun baru di rumah nenek, sinyal
 | **P1** | Host, wajah Krida | Rambut gelap + streak pink. Daster/kaos santai rumahan liburan. Nada: jahil, yakin. Baju warna seat 1 (pink). |
 | **P2** | Sepupu, lawan utama | Sok jago, ujungnya kalah. Baju warna seat 2 (biru). |
 | **P3, P4** | Sepupu kecil / remaja | Cameo, nongol di beat 6. Baju warna seat 3 dan 4. |
-| **OM** | Suara saja (off-screen) | Teriak **"NGGAK!"** dari dalam rumah. Rekam beberapa versi. |
+| **OM** | Suara saja (off-screen) | Menjawab dari dalam rumah: **"Nggak! Di sini sinyalnya jelek!"** |
 
 Cek warna seat di lobby room sebelum memilih baju.
 
@@ -64,14 +64,14 @@ Cek warna seat di lobby room sebelum memilih baju.
 | # | TC | Shot | Action | Teks layar | Audio |
 |---|---|---|---|---|---|
 | **0** | 0,0–0,5 | WS dapur · teaser | Tumpukan piring kotor segunung, belum ada orang. Kamera diam. | Besar: **`Siapa yang bakal nyuci ini?`** | Denting piring |
-| **1** | 0,5–1,7 | ECU layar HP | Jempol mengetik **"bisa mabar tanpa sinyal?"**, status bar SOS. Teks ketikan diperbesar di edit. | **`NGGAK!`** raksasa, merah, memenuhi lebar layar, muncul tepat saat teriakan | Ketikan → **"NGGAK!"** (Om, off-screen), keras |
-| **2** | 1,7–2,9 | MCU P1 di teras | P1 menatap HP, lalu ke kamera, senyum miring. | `POV: tahun baru di rumah nenek, sinyal SOS` | P1: **"Siapa bilang?"** |
-| **3** | 2,9–3,7 | ECU Control Center | Jempol tap **mode pesawat** (oranye). | `mode pesawat ✈︎ · tanpa internet` | Klik |
-| **4** | 3,7–5,0 | MS P1 + P2 duduk di tikar | P2 angkat HP, layar room tersambung. P2 menunjuk P1. | **`Yang kalah cuci piring.`** | P2: **"Yang kalah cuci piring!"** P1: "Deal." + beep connect |
-| **5** | 5,0–6,5 | **PiP hampir layar penuh** (screen recording HP P1) di atas CU dua HP | **Satu langkah saja:** P1 menaruh balok, **dua baris pecah emas**, +16. Dua HP asli kelihatan di bawah/belakang sebagai bukti sync. | Label skor jelas: **`P1 +16 · P2 0`** | Tap · crack · bass hit |
-| **6** | 6,5–7,7 | WS teras | P3 dan P4 nyelonong masuk frame bawa HP: "Ikut dong!" Empat HP di tikar. | `4 HP · 1 meja · 0 kuota` | "Ikut dong!" + beep ×2 |
-| **7** | 7,7–8,9 | Split MCU P2 / P1 | Tray P2 tidak muat, **P2 out**. P2 nutup muka. P1 dadah dengan HP. | P2: **`KALAH`** · P1: **`MENANG`** | Sting menang (bikin sendiri) |
-| **8** | 8,9–10,5 | MS dapur → tilt | P2 di depan tumpukan piring, tangan basah, mengetik **"cara menang balok"**. Kamera tilt ke tumpukan piring, **framing sama dengan shot 0**. **Cut** ke shot 0. | — | Air keran · denting → **loop** |
+| **1** | 0,5–3,0 | ECU layar HP | Jempol mengetik **"bisa mabar tanpa sinyal?"**, status bar tanpa layanan. P1 bertanya keras (VO): **"Di sini bisa mabar nggak sih?"** Teks ketikan diperbesar di edit. | **`NGGAK!`** raksasa, merah, memenuhi lebar layar, muncul tepat saat teriakan | Ketikan + P1 (VO) → **"Nggak!"** (Om, off-screen), keras |
+| **2** | 3,0–6,1 | MCU P1 di teras | P1 menunduk lesu menatap HP selama Om menyambung, lalu menatap kamera, senyum miring. | `POV: tahun baru di rumah nenek, sinyal jelek` | Om (off-screen): **"Di sini sinyalnya jelek!"** → P1: **"Siapa bilang?"** |
+| **3** | 6,1–6,9 | ECU Control Center | Jempol tap **mode pesawat** (oranye). | `mode pesawat ✈︎ · tanpa internet` | Klik |
+| **4** | 6,9–9,7 | MS P1 + P2 duduk di tikar | P2 angkat HP, layar room tersambung. P2 menunjuk P1. | **`Yang kalah cuci piring.`** | P2: **"Yang kalah cuci piring!"** P1: "Deal." + beep connect |
+| **5** | 9,7–11,2 | **PiP hampir layar penuh** (screen recording HP P1) di atas CU dua HP | **Satu langkah saja:** P1 menaruh balok, **dua baris pecah emas**, +16. Dua HP asli kelihatan di bawah/belakang sebagai bukti sync. | Label skor jelas: **`P1 +16 · P2 0`** | Tap · crack · bass hit |
+| **6** | 11,2–12,7 | WS teras | P3 dan P4 nyelonong masuk frame bawa HP. P3: "Ikut dong!" P4: "Aku juga!" Empat HP di tikar. | `4 HP · 1 meja · 0 kuota` | P3: "Ikut dong!" → P4: "Aku juga!" + beep ×2 |
+| **7** | 12,7–13,9 | Split MCU P2 / P1 | Tray P2 tidak muat, **P2 out**. P2 nutup muka. P1 dadah dengan HP. | P2: **`KALAH`** · P1: **`MENANG`** | Sting menang (bikin sendiri) |
+| **8** | 13,9–15,5 | MS dapur → tilt | P2 di depan tumpukan piring, tangan basah, mengetik **"cara menang balok"**. Kamera tilt ke tumpukan piring, **framing sama dengan shot 0**. **Cut** ke shot 0. | — | Air keran · denting → **loop** |
 
 Watermark logo Krida kecil di pojok kanan bawah mulai shot 5. Tanpa end card.
 
@@ -118,12 +118,12 @@ Unggah selang 2–3 hari selama minggu Nataru. Pertahankan hook dengan retensi 3
 
 ## Caption & pasca-upload
 
-**Caption:** Rumah nenek, sinyal SOS, tetap mabar. Yang kalah cuci piring 🍽️
+**Caption:** Rumah nenek, sinyal jelek, tetap mabar. Yang kalah cuci piring 🍽️
 Krida — main bareng HP di sebelahmu, tanpa internet. krida.ardeman.com
 (IG: link di bio.)
 
 **Hashtag:** `#Krida #Balok #LiburanDiKampung #TanpaSinyal #MainBareng`
-**YT title:** `Sinyal SOS di rumah nenek, tetap mabar 😤 | Krida`
+**YT title:** `Sinyal Jelek di rumah nenek, tetap mabar 😤 | Krida`
 **Komentar pin:** *Tag sepupu yang pasti kalah cuci piring tahun ini 👇*
 
 ## Seri lanjutan (format sama)

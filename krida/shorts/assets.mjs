@@ -18,16 +18,17 @@ const voices = {
   om: 'plgKUYgnlZ1DCNh54DwJ', // Dakocan
   p1: 'iWydkXKoiVtvdn4vLKp9', // Cahaya
   p2: 'q8qwd1jY2jS3AWOBeq25', // Pratama
-  p3: 'U3dExJoUNcmTY5H6GMuG', // Maya
+  p3: 'JHaelifedLm9HxMzB9A5', // HK: young, energetic (P3 is a boy)
   p4: 'ffTJE9l3Kt2ipEM32UOc', // Aita
 }
 const lines = [
-  ['om-nggak', 'om', 'NGGAK!'],
+  ['p1-tanya', 'p1', 'Di sini bisa mabar nggak sih?'],
+  ['om-nggak', 'om', 'Nggak! Di sini sinyalnya jelek!'],
   ['p1-siapa-bilang', 'p1', 'Siapa bilang?'],
   ['p2-taruhan', 'p2', 'Yang kalah cuci piring!'],
   ['p1-deal', 'p1', 'Deal.'],
   ['p3-ikut', 'p3', 'Ikut dong!'],
-  ['p4-ikut', 'p4', 'Ikut dong!'],
+  ['p4-juga', 'p4', 'Aku juga!'],
 ]
 const effects = {
   typing: { prompt: 'Fast thumb typing on a phone touch keyboard, soft clicks', seconds: 1 },

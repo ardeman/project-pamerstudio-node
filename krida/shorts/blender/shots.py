@@ -1,10 +1,12 @@
-# "Sinyal SOS": the nine shots of short-sinyal-sos.md on one 10.5 s timeline
-# (30 fps, frames 1-315). Timeline markers switch the camera per shot. Shot 7
+# "Sinyal SOS": the nine shots of short-sinyal-sos.md on one timeline (see
+# timeline.py, 30 fps). Timeline markers switch the camera per shot. Shot 7
 # is a split screen: the main pass films P2, a second pass films P1. Shots 1
 # and 3 are close-ups of P1's phone whose screens the edit replaces.
-# Phone screens play the real Balok recordings, cut to the timeline.
+# Phone screens play the real Balok recordings, cut to the timeline; mouths
+# follow the loudness of the voice files.
 #   blender -b -P krida/shorts/blender/shots.py -- <out dir> [--preview] [--still]
 # --preview renders 540x960 with few samples; --still renders one frame per shot.
+# Then: python3 krida/shorts/blender/animatic.py <out dir>
 
 import math
 import os
@@ -17,7 +19,9 @@ from mathutils import Matrix, Vector
 HERE = os.path.dirname(__file__)
 sys.path.insert(0, HERE)
 import cast  # noqa: E402
+import timeline  # noqa: E402
 import poses  # noqa: E402
+import screens  # noqa: E402
 import sets  # noqa: E402
 import voxel  # noqa: E402
 from voxel import U  # noqa: E402
@@ -28,45 +32,65 @@ PREVIEW = "--preview" in args
 STILL = "--still" in args
 os.makedirs(out, exist_ok=True)
 
-FPS = 30
-SHOTS = [  # name, first frame, last frame (from the shot list's timecodes)
-    ("s0", 1, 15),
-    ("s1", 16, 51),
-    ("s2", 52, 87),
-    ("s3", 88, 111),
-    ("s4", 112, 150),
-    ("s5", 151, 195),
-    ("s6", 196, 231),
-    ("s7", 232, 267),
-    ("s8", 268, 315),
-]
-START = {name: a for name, a, _ in SHOTS}
-END = {name: b for name, _, b in SHOTS}
-LAST = SHOTS[-1][2]
+FPS, SHOTS, START, END, LAST = timeline.FPS, timeline.SHOTS, timeline.START, timeline.END, timeline.LAST
 
 # ---- Phone screens: one video per phone, cut to the global timeline --------
 
 CLIPS = os.path.join(HERE, "..", "..", "promo", "clips")
 SCREENS = os.path.join(HERE, "..", "..", "out", "shorts", "screens")
-# (clip, start second, length): P1 is the winner (host of game 2), P2 the loser.
-# Shots 5-6 use game 3, where the guest's phone shows the two-line clear.
+# Segments in timeline order: ("clip", recording, start second, seconds), or a
+# drawn screen: ("typing", frames) for shot 1, ("airplane", frames, flip frame)
+# for shot 3. P1 is the winner (host of game 2), P2 the loser; shots 5-6 use
+# game 3, where the guest's phone shows the two-line clear.
+def _sec(a, b):
+    return (START[b] - START[a]) / FPS
+
+
+_CLEAR = ("balok-guest-3", 68.9)  # P1's phone in game 3 (also the shot 5 PiP)
 TIMELINE = {
-    "P1": [("balok-host-2", 0.0, 5.0), ("balok-guest-3", 68.9, 2.7), ("balok-host-2", 85.5, 2.8)],
-    "P2": [("balok-guest-2", 0.0, 5.0), ("balok-host-3", 68.9, 2.7), ("balok-guest-2", 85.5, 2.8)],
-    "P3": [("balok-guest-2", 20.0, 10.5)],
-    "P4": [("balok-host-2", 20.0, 10.5)],
+    "P1": [
+        ("clip", "balok-host-2", 0.0, (START["s1"] - 1) / FPS),
+        ("typing", END["s1"] - START["s1"] + 1),
+        ("clip", "balok-host-2", 0.5, _sec("s2", "s3")),
+        ("airplane", END["s3"] - START["s3"] + 1, 8),
+        ("clip", "balok-host-2", 3.0, _sec("s4", "s5")),
+        ("clip", *_CLEAR, _sec("s5", "s7")),
+        ("clip", "balok-host-2", 85.5, (LAST - START["s7"] + 1) / FPS),
+    ],
+    "P2": [
+        ("clip", "balok-guest-2", 0.0, (START["s5"] - 1) / FPS),
+        ("clip", "balok-host-3", 68.9, _sec("s5", "s7")),
+        ("clip", "balok-guest-2", 85.5, (LAST - START["s7"] + 1) / FPS),
+    ],
+    "P3": [("clip", "balok-guest-2", 20.0, LAST / FPS)],
+    "P4": [("clip", "balok-host-2", 20.0, LAST / FPS)],
 }
+QUESTION = "bisa mabar tanpa sinyal?"
 
 
 def screen_video(who):
-    path = os.path.abspath(os.path.join(SCREENS, f"{who}.mp4"))
+    cut = repr(TIMELINE[who]) + QUESTION
+    path = os.path.abspath(os.path.join(SCREENS, f"{who}-{abs(hash(cut)) % 10**8:08d}.mp4"))
     if os.path.exists(path):
         return path
     os.makedirs(SCREENS, exist_ok=True)
     cmd, chains = ["ffmpeg", "-y", "-loglevel", "error"], []
-    for n, (clip, at, length) in enumerate(TIMELINE[who]):
-        cmd += ["-ss", str(at), "-t", str(length), "-i", os.path.join(CLIPS, clip + ".mp4")]
-        chains.append(f"[{n}:v]scale=360:-2,fps={FPS},setsar=1[v{n}]")
+    for n, seg in enumerate(TIMELINE[who]):
+        if seg[0] == "clip":
+            _, clip, at, length = seg
+            frames = round(length * FPS)
+            cmd += ["-ss", str(at), "-t", str(length), "-i", os.path.join(CLIPS, clip + ".mp4")]
+        else:
+            drawn = os.path.join(SCREENS, "drawn", f"{who}-{n}")
+            clip = drawn + ".mp4"
+            if seg[0] == "typing":
+                screens.typing_clip(QUESTION, seg[1], drawn, FPS, clip)
+            else:
+                screens.airplane_clip(seg[1], seg[2], drawn, FPS, clip)
+            cmd += ["-i", clip]
+            frames = seg[1]
+        # Trim to the exact frame count: seeking can add a frame or two per piece.
+        chains.append(f"[{n}:v]scale={screens.W}:{screens.H},fps={FPS},setsar=1,trim=end_frame={frames},setpts=PTS-STARTPTS[v{n}]")
     joined = "".join(f"[v{n}]" for n in range(len(chains)))
     graph = ";".join(chains) + f";{joined}concat=n={len(chains)}:v=1[out]"
     cmd += ["-filter_complex", graph, "-map", "[out]", "-an", "-c:v", "libx264", "-crf", "22", "-pix_fmt", "yuv420p", path]
@@ -219,34 +243,37 @@ phones = {name: phone(who, name) for name, who in people.items()}
 # ---- Acting -----------------------------------------------------------------
 
 s = START
-# Shots 1-3: P1 alone with the phone; looks up at the camera, "Siapa bilang?".
+# Shots 1-3: P1 asks; the uncle's answer lands on a gloomy P1, who then looks
+# up at the camera: "Siapa bilang?".
 poses.sit(P1, "sit_phone", 1, face="neutral")
-poses.sit(P1, "sit_phone", s["s2"] + 14, face="sad")
-poses.sit(P1, "sit_phone", s["s2"] + 20, face="smirk", head=(0, 0, 0))
-poses.talk(P1, s["s2"] + 22, s["s2"] + 34, rest="smirk")
+poses.sit(P1, "sit_phone", s["s2"], face="sad", head=(22, 0, 0))
+poses.sit(P1, "sit_phone", s["s2"] + 48, face="sad", head=(22, 0, 0))
+poses.sit(P1, "sit_phone", s["s2"] + 54, face="smirk", head=(0, 0, 0))
 poses.sit(P1, "sit_phone", s["s3"], face="smirk")
 poses.sit(P2, "sit_phone", 1, face="neutral")
 
-# Shot 4: P2 shows the joined room and points: "Yang kalah cuci piring!"; P1: "Deal."
+# Shot 4: P2 swivels to the camera, shows the joined room and points at P1:
+# "Yang kalah cuci piring!" Then turns back; P1 nods: "Deal."
 poses.sit(P2, "sit_phone", s["s4"], face="neutral")
-# P2 swivels toward the camera to show the screen, then back to P1.
-for f, turn in ((s["s4"], TURN2), (s["s4"] + 6, -15), (s["s4"] + 30, -15), (s["s5"], TURN2)):
+for f, turn in ((s["s4"], TURN2), (s["s4"] + 6, -15), (s["s4"] + 52, -15), (s["s4"] + 58, TURN2)):
     put(P2, SEAT2, turn, f)
 poses.sit(P2, "show_phone", s["s4"] + 6, face="smirk")
-poses.talk(P2, s["s4"] + 4, s["s4"] + 24, rest="smirk")
-poses.sit(P2, "show_point", s["s4"] + 16)
-poses.sit(P2, "show_point", s["s4"] + 30, face="smirk")
+poses.sit(P2, "show_phone", s["s4"] + 20)
+poses.sit(P2, "show_point", s["s4"] + 26)
+poses.sit(P2, "show_point", s["s4"] + 52)
+poses.sit(P2, "sit_phone", s["s4"] + 58, face="smirk")
 poses.sit(P1, "sit_phone", s["s4"], face="smirk", head=(0, -20, 0))
-poses.sit(P1, "sit_phone", s["s4"] + 26, head=(-6, -30, 0))
-poses.talk(P1, s["s4"] + 28, s["s4"] + 36, rest="smirk")
+poses.sit(P1, "sit_phone", s["s4"] + 52, head=(-6, -30, 0))
+poses.sit(P1, "sit_phone", s["s4"] + 64, head=(10, -30, 0))
+poses.sit(P1, "sit_phone", s["s4"] + 70, head=(-4, -30, 0))
 
-# Shot 5: both play; P1's clear lands near the middle of the shot.
+# Shot 5: both play; the clear lands near the middle of the shot.
 poses.sit(P1, "sit_phone", s["s5"], face="neutral")
 poses.sit(P2, "sit_phone", s["s5"], face="neutral")
 poses.sit(P1, "sit_phone", s["s5"] + 24, face="laugh", head=(-8, 0, 0))
 poses.sit(P2, "sit_phone", s["s5"] + 24, face="sad")
 
-# Shot 6: P3 and P4 walk in from both sides, phones up: "Ikut dong!"
+# Shot 6: P3 and P4 walk in from both sides, phones up, calling "Ikut dong!".
 poses.sit(P1, "sit_phone", s["s6"], face="happy")
 poses.sit(P2, "sit_phone", s["s6"], face="neutral")
 for who, start, stop, turn_in, turn_end in ((P3, LEFT_IN, LEFT_STOP, 90, 25), (P4, RIGHT_IN, RIGHT_STOP, -90, -25)):
@@ -255,8 +282,7 @@ for who, start, stop, turn_in, turn_end in ((P3, LEFT_IN, LEFT_STOP, 90, 25), (P
     poses.walk(who, s["s6"], steps=4, frames=5, stride=0)
     put(who, stop, turn_in, s["s6"] + 20)
     put(who, stop, turn_end, s["s6"] + 24)
-    poses.apply(who, "show_phone", s["s6"] + 24, face="happy")
-    poses.talk(who, s["s6"] + 24, s["s6"] + 34, face="talk", rest="happy")
+    poses.apply(who, "show_phone", s["s6"] + 22, face="happy")
 for who in (P3, P4):
     interpolation(who["rig"], "LINEAR")
 
@@ -277,6 +303,14 @@ interpolation(P2["rig"], "CONSTANT", ("location",))
 poses.apply(P2, "hold_phone", s["s8"], face="sad")
 poses.apply(P2, "hold_phone", s["s8"] + 10, face="sad", head=(20, 0, 0))
 poses.apply(P2, "hold_phone", s["s8"] + 20, face="sad", head=(12, 0, 4))
+
+# ---- Lip sync: mouths follow each voice file, frame by frame ----------------
+for prefix, name, first, talk_face, rest_face in timeline.LINES:
+    if not name:
+        continue
+    states = timeline.mouth(timeline.audio_file(prefix))
+    for i, open_ in enumerate(states):
+        voxel.expression(people[name], talk_face if open_ else rest_face, first + i)
 
 # ---- Cameras ------------------------------------------------------------------
 
@@ -322,17 +356,22 @@ WS_DAPUR = ((0, -42, 24), (0, 14, 26))
 cam, tgt = cams["s0"] = camera("s0")
 aim(cam, tgt, 1, *WS_DAPUR, DAPUR)
 
-# Shots 1 and 3: over P1's right shoulder onto the phone.
-a1 = math.radians(TURN1)
-ahead, right = (math.sin(a1), -math.cos(a1)), (-math.cos(a1), -math.sin(a1))
+# Shots 1 and 3: P1's view straight down at the screen, image upright.
 for name in ("s1", "s3"):
-    cam, tgt = cams[name] = camera(name, lens=45)
-    p = phone_of("P1", START[name] + 4)
-    at = (p.x - ahead[0] * 3 + right[0] * 7, p.y - ahead[1] * 3 + right[1] * 7, p.z + 17)
-    aim(cam, tgt, 1, at, tuple(p))
+    cam = bpy.data.objects.new(name, bpy.data.cameras.new(name))
+    cam.data.lens = 24
+    scene.collection.objects.link(cam)
+    scene.frame_set(START[name] + 4)
+    m = phones["P1"].matrix_world.to_3x3().normalized()
+    back = m @ Vector((0, -1, 0))  # out of the screen
+    up = m @ Vector((0, 0, -1))  # toward the image's top
+    side = up.cross(back)
+    rot = Matrix((side, up, back)).transposed()
+    cam.matrix_world = Matrix.Translation(phones["P1"].matrix_world.translation + back * 5 * U) @ rot.to_4x4()
+    cams[name] = (cam, None)
 
 cam, tgt = cams["s2"] = camera("s2", lens=40)
-h = head_of(P1, START["s2"] + 20)
+h = head_of(P1, START["s2"] + 60)
 at, look = facing(SEAT1, TURN1, 44, h.z + 2, h.z - 3)
 aim(cam, tgt, 1, at, look)
 

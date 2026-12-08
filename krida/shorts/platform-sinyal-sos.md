@@ -1,4 +1,4 @@
-# Adaptasi per platform — Krida Short "Sinyal SOS di Rumah Nenek"
+# Adaptasi per platform — Krida Short "Sinyal Jelek di Rumah Nenek"
 
 **Skenario induk:** [short-sinyal-sos.md](short-sinyal-sos.md) (shot list, hook A/B/C, aturan edit)
 **Bahasa:** Indonesia saja · **Waktu tayang:** liburan Nataru 2026 · **Ditulis:** 2026-12-08
@@ -17,7 +17,7 @@ Banyak angka di bawah berasal dari blog vendor (Buffer, Hootsuite, vidIQ, Later,
 | **Siapa yang nonton (ID)** | Jangkauan ±151 jt. Semua umur, banyak nonton di TV/YouTube utama, datang dari feed Shorts. | Jangkauan ±180 jt, platform paling sering dibuka (APJII 2026: 31,8%). Paling kuat di Gen Z, tapi merata di semua umur. | Jangkauan ±108 jt. Gen Z–milenial kota; kuat untuk berbagi lewat DM. | Jangkauan ±121 jt. Paling kuat di milenial, Gen X dan boomer (APJII). Om, tante, orang tua di grup keluarga. | Jangkauan iklan ±8 jt; dibuka harian oleh ±1% (APJII 2026). Obrolan dan curhat pengalaman pribadi lebih ramai daripada berita. | Jangkauan ±37 jt; profesional, dev, founder, HR. Aktif di hari kerja, sepi saat libur Nataru. |
 | **Yang bikin orang tetap nonton** | Keputusan "tonton atau geser" di layar pertama. Studio menampilkan **viewed vs swiped away** (R, sebagai metrik; bobotnya di ranking tidak dikonfirmasi). Uji ke audiens kecil dulu, lalu diperluas. | Watch time dan **completion**, lalu share. 3 detik pertama menentukan. | Kirim lewat DM (sends) dan watch time; Mosseri menyebut sends sinyal penting untuk jangkauan ke non-follower (angka "3–5× like" tidak bersumber). | Watch time dan share ke teman/grup. Meta menyebut views dan watch time Reels orisinal naik 2× (R). | Balasan (replies) dan percakapan. | Dwell time (lama berhenti di post), komentar yang panjang. |
 | **Gaya hook** | Visual langsung di frame 1, tanpa intro. Judul ikut terbaca. | Pertanyaan/POV yang relate + teks besar; ucapkan kata kunci di 5 detik pertama agar auto-caption menangkap topik. | Visual yang "harus dikirim ke seseorang" ("ini kamu banget"). Cover penting untuk grid profil. | Situasi keluarga yang dikenali semua umur; teks besar, jelas tanpa suara. | Kalimat pertama teks, bukan video. Pertanyaan yang mengundang cerita. | Baris pertama teks (sebelum "…lihat selengkapnya"): klaim atau angka yang mengejutkan. |
-| **Panjang ideal** | Tidak ada angka resmi. Untuk <30 s, retensi rata-rata ±65%+ dianggap bagus (vidIQ/Data Slayer, tidak resmi). Video ±11 s cocok. | Sumber tidak sepakat (15–60 s); kuncinya ditonton sampai habis. ±11 s aman. | Pendek dan selesai; tidak ada angka resmi. | Sama dengan IG; penonton FB lebih sabar terhadap cerita. | Video bukan format utama; klip pendek autoplay tanpa suara. | Video native 20–60 s atau carousel dokumen; dwell time yang dihitung. |
+| **Panjang ideal** | Tidak ada angka resmi. Untuk <30 s, retensi rata-rata ±65%+ dianggap bagus (vidIQ/Data Slayer, tidak resmi). Video ±15 s cocok. | Sumber tidak sepakat (15–60 s); kuncinya ditonton sampai habis. ±11 s aman. | Pendek dan selesai; tidak ada angka resmi. | Sama dengan IG; penonton FB lebih sabar terhadap cerita. | Video bukan format utama; klip pendek autoplay tanpa suara. | Video native 20–60 s atau carousel dokumen; dwell time yang dihitung. |
 | **Loop vs end card** | **Loop.** Putar ulang dihitung sebagai tontonan berulang; avg % viewed >100% = ditonton ulang. | **Loop.** Tontonan ulang menaikkan watch time. | **Loop.** | **Loop**, tapi caption harus menjelaskan Krida (penonton tidak selalu klik profil). | Tidak penting; klip pendukung teks. | **End card** boleh: penonton LinkedIn tidak scroll dalam mode loop, dan butuh tahu apa produknya. |
 | **Caption & hashtag** | Judul + deskripsi; maks 3 hashtag tampil di atas judul (R). Hashtag tak relevan atau tag berulang bisa dihapus (R). | Caption, teks layar dan suara dibaca untuk **pencarian TikTok**; 3–5 hashtag yang dicari orang. | **Maks 5 hashtag** per Reel sejak Des 2025 (Later, Social Media Today; satu sumber membantah, cek di app). | 2–3 hashtag; caption lebih panjang dan bercerita. | **1 topic tag** per post. | 3 hashtag di akhir. |
 | **Safe zone teks (1080×1920)** | Atas 120 px, bawah 300 px, kanan 96 px terhalang. | Atas 108 px, bawah 320 px, kiri 60 px; kolom ikon di kanan. | Atas 210 px, bawah 310 px, kanan 84 px. | Mirip IG; caption FB yang dibuka menutup lebih banyak bagian bawah. | — | Feed memotong preview; teks di tengah. |
@@ -34,7 +34,7 @@ Banyak angka di bawah berasal dari blog vendor (Buffer, Hootsuite, vidIQ, Later,
 
 ## 2. Master loop (dipakai TikTok, Shorts, Reels IG, Reels FB)
 
-**Panjang:** ±11 s, bukan 10,5 s. Dialog shot 4 (1,76 s + 0,88 s) tidak muat di slot 1,3 s. Usulan: P2 "Yang kalah cuci piring!" di shot 4 (jadi ±1,9 s), lalu P1 **"Deal."** jatuh di awal shot 5 di atas PiP (J-cut), supaya gameplay tetap mulai cepat. Kalau owner memilih memanjangkan shot 4 utuh, total ±11,9 s; tetap cocok untuk semua platform di bawah. Sambungan loop shot 8 → shot 0 tidak berubah.
+**Panjang:** ±15 s (keputusan owner, 2026-12-08): shot 4 diperpanjang utuh supaya "Yang kalah cuci piring!" dan "Deal." muat, dan pembuka diubah supaya tidak membingungkan: P1 bertanya keras "Di sini bisa mabar nggak sih?", Om menjawab "Nggak! Di sini sinyalnya jelek!" (bukan "sinyal SOS", yang tidak umum dalam bahasa sehari-hari). Sambungan loop shot 8 → shot 0 tidak berubah.
 
 **Kotak aman bersama** (gabungan tiga platform, dari tabel di atas): teks penting di dalam **x 90–960, y 250–1500** pada kanvas 1080×1920. Kolom ikon kanan (TikTok/IG/YT) menutup sekitar x >960 di setengah bawah layar; caption menutup y >1600 (FB lebih tinggi saat dibuka). Cek preview di app sebelum posting; editor seperti Kapwing/Flixier punya overlay per platform.
 
@@ -54,7 +54,7 @@ Subtitle dialog dipasang di master, bukan hanya di FB: penonton Reels dan FB ser
 
 **Label AI:** karakter adalah animasi voxel dari Blender (tidak realistis), tapi suaranya dari ElevenLabs. Aturan label wajib di TikTok, YouTube dan Meta menyasar konten yang tampak realistis; cek pertanyaan label di layar upload masing-masing dan isi jujur. Di TikTok, label AI bisa mengurangi jangkauan ke penonton yang menurunkan slider AI; itu harga yang diterima, jangan disembunyikan.
 
-**Audio:** unggah dengan suara asli video (music bed, SFX dan suara dari ElevenLabs yang sudah dibeli). Beri nama sound di TikTok/IG: **"NGGAK! — Sinyal SOS"**, supaya orang lain bisa memakai teriakan Om.
+**Audio:** unggah dengan suara asli video (music bed, SFX dan suara dari ElevenLabs yang sudah dibeli). Beri nama sound di TikTok/IG: **"NGGAK! — Sinyal Jelek"**, supaya orang lain bisa memakai teriakan Om.
 
 ---
 
@@ -62,12 +62,12 @@ Subtitle dialog dipasang di master, bukan hanya di FB: penonton Reels dan FB ser
 
 ### TikTok — tempat uji hook
 
-**Versi:** master loop, ±11 s. **Ketiga hook** diuji di sini (penonton terbesar, frekuensi posting tinggi tidak dihukum): A dulu, B dan C menyusul 2–3 hari kemudian, seperti rencana di skenario.
+**Versi:** master loop, ±15 s. **Ketiga hook** diuji di sini (penonton terbesar, frekuensi posting tinggi tidak dihukum): A dulu, B dan C menyusul 2–3 hari kemudian, seperti rencana di skenario.
 **Teks layar:** sesuai master. Kata kunci pencarian ada di layar (shot 1: "bisa mabar tanpa sinyal?") dan di caption.
 **Loop:** tetap.
 
 **Caption:**
-> Sinyal SOS di rumah nenek, tetap mabar 😤 Yang kalah cuci piring 🍽️
+> Sinyal Jelek di rumah nenek, tetap mabar 😤 Yang kalah cuci piring 🍽️
 > Krida: main board game bareng HP di sebelahmu, tanpa internet.
 
 **Hashtag (3–5):** `#mabar #gametanpainternet #rumahnenek #liburanakhirtahun #Krida`
@@ -87,9 +87,9 @@ Sebelum posting, ketik "mabar tanpa", "game tanpa internet", "game offline baren
 **Versi:** master loop dengan **hook A**. Kalau setelah seminggu TikTok menunjukkan hook B atau C jauh lebih kuat, unggah versi pemenang sebagai Short kedua (bukan menghapus yang pertama).
 **Teks layar:** sesuai master. **Loop:** tetap; layar pertama harus langsung bergerak (keputusan tonton/geser terjadi di frame awal).
 
-**Judul:** `Sinyal SOS di rumah nenek, tetap mabar 😤 #mabar #gameoffline`
+**Judul:** `Sinyal Jelek di rumah nenek, tetap mabar 😤 #mabar #gameoffline`
 **Deskripsi:**
-> Libur tahun baru, sinyal SOS, yang kalah cuci piring. Krida: board game Nusantara yang bisa dimainkan bareng HP di dekatmu tanpa internet, Android dan iPhone bisa satu meja.
+> Libur tahun baru, sinyal jelek, yang kalah cuci piring. Krida: board game Nusantara yang bisa dimainkan bareng HP di dekatmu tanpa internet, Android dan iPhone bisa satu meja.
 > krida.ardeman.com
 > #mabar #gameoffline #Krida
 
@@ -110,7 +110,7 @@ Maks 3 hashtag tampil di atas judul; jangan tumpuk tag berulang di deskripsi.
 
 **Caption:**
 > Kirim ke sepupu yang pasti kalah cuci piring tahun ini 🍽️
-> Sinyal SOS di rumah nenek? Tetap mabar. Krida: board game bareng HP di sebelahmu, tanpa internet. Link di bio.
+> Sinyal Jelek di rumah nenek? Tetap mabar. Krida: board game bareng HP di sebelahmu, tanpa internet. Link di bio.
 
 Ajakan "kirim ke…" di baris pertama, karena DM/sends adalah sinyal jangkauan terkuat di Reels.
 
@@ -147,12 +147,12 @@ Ajakan "kirim ke…" di baris pertama, karena DM/sends adalah sinyal jangkauan t
 Threads bukan tempat loop 10 detik: jangkauannya dari balasan. Dua post:
 
 **Post 1 (Nataru, dengan klip master, tanpa perubahan):**
-> Di keluarga kalian, yang kalah main apa disuruh ngapain? Di rumah nenek kami: cuci piring segunung. Sinyal SOS pun tetap main, HP saling sambung tanpa internet 😄
+> Di keluarga kalian, yang kalah main apa disuruh ngapain? Di rumah nenek kami: cuci piring segunung. Sinyal Jelek pun tetap main, HP saling sambung tanpa internet 😄
 
 Topic tag (1): **Liburan** (atau tag game yang paling ramai saat posting). Tanpa link di post; kalau ada yang tanya, balas dengan `krida.ardeman.com`.
 
 **Post 2 (setelah Nataru, behind the scenes, thread 3–4 bagian, tanpa video atau dengan 2–3 still):**
-1. "Short 11 detik tentang mabar tanpa sinyal ini dibuat tanpa kamera dan tanpa aktor. Begini caranya 🧵"
+1. "Short 15 detik tentang mabar tanpa sinyal ini dibuat tanpa kamera dan tanpa aktor. Begini caranya 🧵"
 2. Karakter voxel dianimasikan di Blender (still animatic vs final).
 3. Layar HP di video adalah rekaman aplikasi Krida asli, bukan mockup.
 4. Pertanyaan penutup: "Kalian lebih suka lihat proses bikin game atau video lucunya?"
@@ -166,7 +166,7 @@ Penonton LinkedIn tidak datang untuk komedi 10 detik; yang mereka simpan dan kom
 
 **Pilihan A (disarankan, tanpa render): carousel dokumen PDF 6 halaman** dari still yang sudah ada (`krida/out/shorts/anim/stills/`) + screenshot app asli:
 1. Frame shot 1 `NGGAK!` + judul: "Bisa main game bareng tanpa sinyal?"
-2. Masalahnya: libur di kampung, sinyal SOS, satu keluarga ingin main bareng.
+2. Masalahnya: libur di kampung, sinyal jelek, satu keluarga ingin main bareng.
 3. Cara Krida: HP saling terhubung langsung lewat Bluetooth atau Wi‑Fi lokal; satu HP jadi host yang menentukan hasil, yang lain hanya mengirim langkah.
 4. Aturan game ditulis sekali di Kotlin Multiplatform, jadi HP Android dan iPhone selalu sepakat; tampilan 3D tetap native di tiap platform.
 5. Cara short ini dibuat: animatic Blender → karakter voxel → rekaman layar app asli di PiP.
@@ -185,7 +185,7 @@ Penonton LinkedIn tidak datang untuk komedi 10 detik; yang mereka simpan dan kom
 Shot yang berubah dari master: 1, 2, 4, 5, 7, 8 dipotong ulang; shot 0, 3, 6 tidak dipakai; ditambah split animatic dan end card. Subtitle di semua bagian (LinkedIn diputar tanpa suara).
 
 **Teks post (untuk A atau B):**
-> Libur tahun baru, rumah nenek, sinyal SOS. Bisa main game bareng?
+> Libur tahun baru, rumah nenek, sinyal jelek. Bisa main game bareng?
 >
 > Saya membuat Krida: board game Nusantara (ludo, congklak, Balok, dan lainnya) yang bisa dimainkan bareng HP di dekatnya, tanpa internet. Android dan iPhone di satu meja.
 >
