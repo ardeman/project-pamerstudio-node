@@ -66,7 +66,7 @@ Cek warna seat di lobby room sebelum memilih baju.
 | **0** | 0,0–0,5 | WS dapur · teaser | Tumpukan piring kotor segunung, belum ada orang. Kamera diam. | Besar: **`Siapa yang bakal nyuci ini?`** | Denting piring |
 | **1** | 0,5–1,7 | ECU layar HP | Jempol mengetik **"bisa mabar tanpa sinyal?"**, status bar SOS. Teks ketikan diperbesar di edit. | **`NGGAK!`** raksasa, merah, memenuhi lebar layar, muncul tepat saat teriakan | Ketikan → **"NGGAK!"** (Om, off-screen), keras |
 | **2** | 1,7–2,9 | MCU P1 di teras | P1 menatap HP, lalu ke kamera, senyum miring. | `POV: tahun baru di rumah nenek, sinyal SOS` | P1: **"Siapa bilang?"** |
-| **3** | 2,9–3,7 | ECU Control Center | Jempol tap **mode pesawat** (oranye), Bluetooth tetap biru. | `mode pesawat ✈︎ · Bluetooth ✓` | Klik |
+| **3** | 2,9–3,7 | ECU Control Center | Jempol tap **mode pesawat** (oranye). | `mode pesawat ✈︎ · tanpa internet` | Klik |
 | **4** | 3,7–5,0 | MS P1 + P2 duduk di tikar | P2 angkat HP, layar room tersambung. P2 menunjuk P1. | **`Yang kalah cuci piring.`** | P2: **"Yang kalah cuci piring!"** P1: "Deal." + beep connect |
 | **5** | 5,0–6,5 | **PiP hampir layar penuh** (screen recording HP P1) di atas CU dua HP | **Satu langkah saja:** P1 menaruh balok, **dua baris pecah emas**, +16. Dua HP asli kelihatan di bawah/belakang sebagai bukti sync. | Label skor jelas: **`P1 +16 · P2 0`** | Tap · crack · bass hit |
 | **6** | 6,5–7,7 | WS teras | P3 dan P4 nyelonong masuk frame bawa HP: "Ikut dong!" Empat HP di tikar. | `4 HP · 1 meja · 0 kuota` | "Ikut dong!" + beep ×2 |
