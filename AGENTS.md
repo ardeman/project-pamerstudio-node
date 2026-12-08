@@ -58,6 +58,15 @@ Instructions for AI agents working in this folder. `README.md` has the setup, la
 - Its prompts in `web/public/ai.js` carry those rules; when a rule here changes, change them too. Its caption limits are a copy of `cobalagi/scripts/posting.mjs`: change both together.
 - Calls are paid from the `pamer-studio` billing account. Don't call it from scripts, and don't turn off App Check enforcement for AI Logic.
 
+## SaaS / multi-user
+
+- Product plan: `docs/saas.md`. Don't reverse dogfood-first or the M0→M5 order without asking.
+- Tenancy: `orgs/{orgId}/members/{uid}` + `users/{uid}.orgIds`. Brand SaaS surfaces (connections, scheduledPosts, insights, inbox) live under `orgs/.../brands/{brandId}`; plan/media/calendar content still in `projects/{brandId}` during dogfood.
+- Don't enable public signup (`PUBLIC_SIGNUP`) or remove the bootstrap owner path until M2–M3 have been used on dogfood brands without Metricool.
+- Org credit ledger (`orgs/{orgId}/credits`) meters paid AI/render usage. Don't spend ElevenLabs/fal without the existing approve / `--dry-run` rules, and record ledger entries from cloud jobs when usage is billed to an org.
+- Platform OAuth tokens stay in Secret Manager (or job env), never in Firestore client-readable fields. `connections/{network}` may store status + account labels only.
+- Auto-publish only posts that a human approved (calendar `approved` or scheduledPost `approvedAt`).
+
 ## Keeping docs current
 
-When you change a command, the layout or the setup, update `README.md`; when you change a rule, update this file. `CLAUDE.md` contains only the import of this file, and `.github/copilot-instructions.md` only a pointer to it.
+When you change a command, the layout or the setup, update `README.md`; when you change a rule, update this file. `CLAUDE.md` contains only the import of this file, and `.github/copilot-instructions.md` only a pointer to it. Update `docs/saas.md` when milestones or the tenancy model change.

@@ -1,48 +1,107 @@
 rules_version = '2';
-// Only the owner's Google account; shared/cloud.mjs and cloud jobs write with
-// service accounts / gcloud, past these rules.
+// Org membership for SaaS dogfood (docs/saas.md). Cloud jobs / gcloud write past these rules.
 service cloud.firestore {
   match /databases/{database}/documents {
-    function owner() {
-      return request.auth != null
-        && request.auth.token.email == 'are.theman@gmail.com'
-        && request.auth.token.email_verified;
+    function signedIn() {
+      return request.auth != null && request.auth.token.email_verified == true;
     }
-    // Each rule that matches can grant access, so no wildcard: it would let
-    // the page change versions too.
+    function bootstrapOwner() {
+      return signedIn() && request.auth.token.email == 'are.theman@gmail.com';
+    }
+    function memberOf(orgId) {
+      return signedIn()
+        && exists(/databases/$(database)/documents/orgs/$(orgId)/members/$(request.auth.uid));
+    }
+    function memberRole(orgId) {
+      return get(/databases/$(database)/documents/orgs/$(orgId)/members/$(request.auth.uid)).data.role;
+    }
+    function canEdit(orgId) {
+      return memberOf(orgId) && memberRole(orgId) in ['owner', 'editor'];
+    }
+    function dogfoodMember() {
+      return memberOf('pamer-owner') || bootstrapOwner();
+    }
+
+    match /users/{uid} {
+      allow read: if signedIn() && request.auth.uid == uid;
+      allow create, update: if signedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['email', 'orgIds', 'defaultOrgId', 'updatedAt'])
+        && request.resource.data.email == request.auth.token.email;
+    }
+
+    match /orgs/{orgId} {
+      allow read: if memberOf(orgId) || bootstrapOwner();
+      allow create: if signedIn()
+        && request.resource.data.createdBy == request.auth.uid;
+      allow update: if canEdit(orgId) || bootstrapOwner();
+
+      match /members/{uid} {
+        allow read: if memberOf(orgId) || bootstrapOwner();
+        // Bootstrap owner may seed self; org owners may manage members.
+        allow create, update: if bootstrapOwner()
+          || (canEdit(orgId) && memberRole(orgId) == 'owner')
+          || (signedIn() && request.auth.uid == uid && orgId == 'pamer-owner' && bootstrapOwner());
+        allow delete: if bootstrapOwner() || (memberOf(orgId) && memberRole(orgId) == 'owner');
+      }
+
+      match /credits/{entry} {
+        allow read: if memberOf(orgId) || bootstrapOwner();
+        allow write: if false; // cloud jobs only
+      }
+
+      match /brands/{brandId} {
+        allow read: if memberOf(orgId) || bootstrapOwner();
+        allow create, update: if canEdit(orgId) || bootstrapOwner();
+
+        match /connections/{network} {
+          allow read: if memberOf(orgId) || bootstrapOwner();
+          allow write: if canEdit(orgId) || bootstrapOwner();
+          // No token fields — only status / account labels.
+        }
+        match /scheduledPosts/{post} {
+          allow read: if memberOf(orgId) || bootstrapOwner();
+          allow create, update: if canEdit(orgId) || bootstrapOwner();
+        }
+        match /insights/{day} {
+          allow read: if memberOf(orgId) || bootstrapOwner();
+          allow write: if false;
+        }
+        match /inbox/{thread} {
+          allow read: if memberOf(orgId) || bootstrapOwner();
+          allow update: if canEdit(orgId) || bootstrapOwner();
+          allow create: if false;
+        }
+      }
+    }
+
+    // Legacy project content (plan/media/posts) — dogfood members only.
     match /projects/{id} {
-      allow read, write: if owner();
+      allow read, write: if dogfoodMember();
     }
     match /projects/{id}/posts/{post} {
-      allow read, write: if owner();
+      allow read, write: if dogfoodMember();
     }
-    // Old plans (shared/cloud.mjs push and the page's saves): kept, never changed.
     match /projects/{id}/versions/{version} {
-      allow read, create: if owner();
+      allow read, create: if dogfoodMember();
     }
-    // Credits / revenue (cloud/sync.mjs, shared/cloud.mjs, cloud/render.mjs): read only.
     match /dashboard/{id} {
-      allow read: if owner();
+      allow read: if dogfoodMember();
     }
-    // Services catalog (cloud/sync.mjs): read only.
     match /services/{id} {
-      allow read: if owner();
+      allow read: if dogfoodMember();
     }
-    // On-demand Dashboard refresh (cloud/sync.mjs): page creates requested only.
     match /syncs/{id} {
-      allow read: if owner();
-      allow create: if owner()
+      allow read: if dogfoodMember();
+      allow create: if dogfoodMember()
         && request.resource.data.keys().hasOnly(['status', 'createdAt'])
         && request.resource.data.status == 'requested';
     }
-    // Render requests (cloud/render.mjs): the page asks and approves a price;
-    // only the job (past these rules) sets the rest.
     match /renders/{id} {
-      allow read: if owner();
-      allow create: if owner()
-        && request.resource.data.keys().hasOnly(['project', 'action', 'args', 'status', 'createdAt'])
+      allow read: if dogfoodMember();
+      allow create: if dogfoodMember()
+        && request.resource.data.keys().hasOnly(['project', 'action', 'args', 'status', 'createdAt', 'orgId'])
         && request.resource.data.status == 'requested';
-      allow update: if owner()
+      allow update: if dogfoodMember()
         && resource.data.status == 'priced'
         && request.resource.data.status == 'approved'
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'approvedAt']);

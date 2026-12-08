@@ -3,6 +3,10 @@
   "type": "module",
   "scripts": {
     "start": "node shared/cli.mjs",
-    "studio": "node shared/studio.mjs"
+    "studio": "node shared/studio.mjs",
+    "saas:migrate": "node cloud/migrate-tenancy.mjs",
+    "saas:post": "node cloud/posting-worker.mjs",
+    "saas:insights": "node cloud/insights-worker.mjs",
+    "saas:inbox": "node cloud/inbox-worker.mjs"
   }
 }

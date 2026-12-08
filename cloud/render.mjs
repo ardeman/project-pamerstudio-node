@@ -18,6 +18,8 @@ import { relative } from 'node:path'
 
 import { subscription } from '../shared/eleven.mjs'
 import { balance as falBalance } from '../shared/fal.mjs'
+import { DOGFOOD_ORG_ID } from '../shared/saas.mjs'
+import { recordCredit } from './credits.mjs'
 import { commandOf } from './actions.mjs'
 
 const ROOT = new URL('../', import.meta.url).pathname
@@ -189,6 +191,18 @@ async function main() {
   const outputs = await publish(request.project, since)
   await run(['cloud/inputs.mjs', 'push', request.project, '--caches'])
   await update({ status: 'done', outputs, usage: usage(), log, doneAt: new Date() })
+  if (action.paid && request.price && !request.price.free) {
+    const delta = request.price.unit === 'credits' ? -Number(request.price.amount || 0) : 0
+    if (delta) {
+      await recordCredit({
+        token,
+        orgId: request.orgId || DOGFOOD_ORG_ID,
+        delta,
+        reason: `render:${request.action || id}`,
+        brandId: request.project || '',
+      }).catch((error) => console.error('credit ledger:', error.message))
+    }
+  }
 }
 
 // The credits and fal.ai balance left after the run, for Insights (free to read).

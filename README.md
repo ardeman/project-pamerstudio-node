@@ -2,10 +2,12 @@
 
 Cloud-first home for marketing every app, money/growth snapshots, and an ops console for the owner's stack. Firestore + Storage are the system of record; the Mac is an optional worker (captures, App Store bezels, screenshot editor, install-into-app). Rules for AI agents: [`AGENTS.md`](AGENTS.md).
 
+**SaaS direction (dogfood → public):** multi-brand orgs with AI generate, schedule/publish, analytics and inbox. Product plan and milestones: [`docs/saas.md`](docs/saas.md).
+
 | Folder | What |
 | --- | --- |
 | `shared/` | Helpers any project can use. `cli.mjs`: the terminal menu (`npm start`). `eleven.mjs` / `fal.mjs`: paid media, cached. `account.mjs` / `services.mjs`: Dashboard + Services snapshots. `midtrans-revenue.mjs` / `admob.mjs` / `store-revenue.mjs`: revenue. `cloud.mjs`: Mac mirror of plans/posts/media (pull first). `studio.mjs`: local web UI + screenshot editor. |
-| `cloud/` | Cloud Run image for **render** and **sync** jobs, `inputs.mjs`, `actions.mjs`, `render.mjs`, `sync.mjs`, `posting-worker.mjs` (scaffold), `trigger/` and `sync-trigger/`. |
+| `cloud/` | Cloud Run image for **render** and **sync** jobs, `inputs.mjs`, `actions.mjs`, `render.mjs`, `sync.mjs`, SaaS workers (`migrate-tenancy.mjs`, `posting-worker.mjs`, `insights-worker.mjs`, `inbox-worker.mjs`, `credits.mjs`), `trigger/` and `sync-trigger/`. |
 | `web/` | Pamer Studio on the web (https://pamer-studio.web.app): Firebase Hosting, Firestore and Storage rules. |
 | `.agents/skills/` | Canonical marketing agent skills (reuse via `~/.cursor/skills/` + per-app symlinks). `app-store-screenshots` scaffolds the shared editor in `store-screenshots/`. |
 | `bedug/` | Bedug's notification sounds (app repo: `../project_bedug_flutter`). |
@@ -54,7 +56,7 @@ Any render that goes through `eleven.mjs` also takes `--dry-run`. Without it, a 
 
 ## Pamer Studio on the web
 
-https://pamer-studio.web.app — plans, posts, media, cloud renders, AI drafts, Dashboard and Services. Only `are.theman@gmail.com` can sign in. Approve a caption for the server to post once platform tokens are wired (`cloud/posting-worker.mjs` lists what is ready).
+https://pamer-studio.web.app — plans, posts, media, cloud renders, AI drafts, schedule, insights, inbox, Dashboard and Services. Access is org membership (`orgs/{id}/members`); dogfood org `pamer-owner` is seeded by `node cloud/migrate-tenancy.mjs`. Public signup stays off until M5 ([`docs/saas.md`](docs/saas.md)). Approve a caption or scheduled post for the server to publish when platform tokens are wired (`cloud/posting-worker.mjs`).
 
 ```sh
 node shared/cloud.mjs pull [project...] [--force]                         # prefer first: web → Mac mirror
@@ -76,6 +78,10 @@ The AI tab (`web/public/ai.js`) runs Gemini through Firebase AI Logic (the Agent
 cloud/build.sh                                                            # image, render+sync jobs, triggers, scheduler (ask first)
 gcloud run jobs execute render --region asia-southeast2 --wait            # free image check (cloud/check.mjs)
 gcloud run jobs execute sync --region asia-southeast2 --wait              # Dashboard + Services now
+node cloud/migrate-tenancy.mjs [--dry-run]                                # seed org pamer-owner + brands from projects/
+node cloud/posting-worker.mjs [--dry-run]                                 # publish due scheduled / list approved captions
+node cloud/insights-worker.mjs [--dry-run]                                # daily insight shells (API later)
+node cloud/inbox-worker.mjs [--dry-run]                                   # inbox shells (API later)
 node cloud/inputs.mjs push [project...] [--caches] [--dry-run]            # what renders read, Mac → Storage
 node cloud/inputs.mjs pull [project...] [--inputs] [--dry-run]            # clips bought in the cloud → Mac
 ```

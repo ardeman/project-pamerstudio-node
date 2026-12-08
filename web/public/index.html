@@ -24,9 +24,9 @@
       <div class="card signin-card">
         <span class="mark big">P</span>
         <h1>Pamer Studio</h1>
-        <p>Marketing plans, campaign links, media and a shared dashboard for every project.</p>
+        <p>Multi-brand marketing: plans, AI, schedule, insights and inbox.</p>
         <button id="google" class="primary">Sign in with Google</button>
-        <p id="denied" class="note" hidden>This account has no access.</p>
+        <p id="denied" class="note" hidden>This account is not a member of a Pamer org. Public signup is closed during dogfood.</p>
       </div>
     </section>
     <section id="app" hidden>
@@ -38,12 +38,13 @@
               <button type="button" data-shared="dashboard">Dashboard</button>
               <button type="button" data-shared="services">Services</button>
               <button type="button" data-shared="screenshots">Screenshots</button>
+              <button type="button" data-shared="billing">Billing</button>
             </nav>
           </div>
           <div class="aside-section">
-            <div class="aside-label">Projects</div>
+            <div class="aside-label">Brands</div>
             <nav id="projects" class="aside-nav"></nav>
-            <button type="button" id="new-project" class="aside-add">+ Project</button>
+            <button type="button" id="new-project" class="aside-add">+ Brand</button>
           </div>
         </aside>
         <div class="app-main">
@@ -52,21 +53,30 @@
               <button data-view="plan" class="on">Plan</button>
               <button data-view="posts">Posts</button>
               <button data-view="media">Media</button>
+              <button data-view="schedule">Schedule</button>
             </div>
             <div class="segmented">
               <button data-view="render">Render</button>
               <button data-view="ai">AI</button>
+              <button data-view="insights">Insights</button>
+              <button data-view="inbox">Inbox</button>
+              <button data-view="connect">Connect</button>
             </div>
           </nav>
           <div id="views-stage">
             <div id="plan" class="view-pane"></div>
             <div id="posts" class="view-pane" hidden></div>
             <div id="media" class="view-pane" hidden></div>
+            <div id="schedule" class="view-pane" hidden></div>
             <div id="render" class="view-pane" hidden></div>
             <div id="ai" class="view-pane" hidden></div>
+            <div id="insights" class="view-pane" hidden></div>
+            <div id="inbox" class="view-pane" hidden></div>
+            <div id="connect" class="view-pane" hidden></div>
             <div id="screenshots" class="view-pane" hidden></div>
             <div id="dashboard" class="view-pane" hidden></div>
             <div id="services" class="view-pane" hidden></div>
+            <div id="billing" class="view-pane" hidden></div>
           </div>
         </div>
       </div>

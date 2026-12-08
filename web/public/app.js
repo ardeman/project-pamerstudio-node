@@ -5,10 +5,13 @@ import {
   getAuth, GoogleAuthProvider, onAuthStateChanged, signInWithPopup, signOut,
 } from 'https://www.gstatic.com/firebasejs/13.0.0/firebase-auth.js'
 import {
-  addDoc, collection, doc, getDocs, getFirestore, limit, onSnapshot, orderBy, query, runTransaction,
+  addDoc, collection, doc, getDoc, getDocs, getFirestore, limit, onSnapshot, orderBy, query, runTransaction,
   serverTimestamp, setDoc, updateDoc, where,
 } from 'https://www.gstatic.com/firebasejs/13.0.0/firebase-firestore.js'
 import { caption, captionProblems, changePlan, chat as startChat, platforms, videoLines } from './ai.js'
+import {
+  BOOTSTRAP_OWNER_EMAIL, DOGFOOD_ORG_ID, NETWORKS, PUBLIC_SIGNUP, ensureDogfoodAccess,
+} from './saas.js'
 
 // A web app's config is public; the rules are what keep the data private.
 const app = initializeApp({
@@ -18,7 +21,6 @@ const app = initializeApp({
   storageBucket: 'pamer-studio.firebasestorage.app',
   appId: '1:1095331486954:web:39fa95d258c6eb1ce30b93',
 })
-const OWNER = 'are.theman@gmail.com'
 const auth = getAuth(app)
 const db = getFirestore(app)
 
@@ -28,8 +30,8 @@ const remember = (key, value) => { try { localStorage.setItem(key, value) } catc
 const recall = (key) => { try { return localStorage.getItem(key) } catch { return null } }
 
 const SHARED = 'studio'
-const SHARED_VIEWS = new Set(['dashboard', 'services', 'screenshots'])
-const PROJECT_VIEWS = new Set(['plan', 'posts', 'media', 'render', 'ai'])
+const SHARED_VIEWS = new Set(['dashboard', 'services', 'screenshots', 'billing'])
+const PROJECT_VIEWS = new Set(['plan', 'posts', 'media', 'schedule', 'render', 'ai', 'insights', 'inbox', 'connect'])
 const KNOWN_PROJECTS = [
   { id: 'catatsaja', name: 'Catat Saja' },
   { id: 'cobalagi', name: 'Coba Lagi' },
@@ -39,13 +41,23 @@ const KNOWN_PROJECTS = [
 ]
 
 let projects = []
+let brands = [] // org brand stubs (SaaS surface)
+let orgId = DOGFOOD_ORG_ID
+let orgDoc = null
 let current = recall('project') || SHARED
 let view = recall('view') || 'dashboard'
 let lang = recall('lang') || 'all'
 let editing = false
 let unsubscribe = null
+let brandUnsub = null
+let orgUnsub = null
 let posts = { project: null, list: [], unsubscribe: null }
 let renders = { project: null, list: [], unsubscribe: null }
+let schedule = { brand: null, list: [], unsubscribe: null }
+let insights = { brand: null, list: [], unsubscribe: null }
+let inbox = { brand: null, list: [], unsubscribe: null }
+let connections = { brand: null, map: {}, unsubscribe: null }
+let credits = { list: [], unsubscribe: null }
 let dash = { account: null, renders: [], services: [], syncs: [], unsubscribe: [] }
 let postsFilter = recall('postsFilter') || 'todo'
 let aiMode = recall('aiMode') || 'chat'
@@ -61,27 +73,66 @@ const isShared = () => current === SHARED
 $('google').onclick = () => signInWithPopup(auth, new GoogleAuthProvider())
 $('signout').onclick = () => signOut(auth)
 
-onAuthStateChanged(auth, (user) => {
-  const allowed = user?.email === OWNER
-  $('signin').hidden = allowed
-  $('denied').hidden = !user || allowed
-  $('app').hidden = !allowed
+onAuthStateChanged(auth, async (user) => {
   $('signout').hidden = !user
   $('who').textContent = user?.email ?? ''
   unsubscribe?.()
   unsubscribe = null
+  brandUnsub?.()
+  brandUnsub = null
+  orgUnsub?.()
+  orgUnsub = null
   posts.unsubscribe?.()
   posts = { project: null, list: [], unsubscribe: null }
   renders.unsubscribe?.()
   renders = { project: null, list: [], unsubscribe: null }
+  schedule.unsubscribe?.()
+  schedule = { brand: null, list: [], unsubscribe: null }
+  insights.unsubscribe?.()
+  insights = { brand: null, list: [], unsubscribe: null }
+  inbox.unsubscribe?.()
+  inbox = { brand: null, list: [], unsubscribe: null }
+  connections.unsubscribe?.()
+  connections = { brand: null, map: {}, unsubscribe: null }
+  credits.unsubscribe?.()
+  credits = { list: [], unsubscribe: null }
   for (const stop of dash.unsubscribe) stop()
   dash = { account: null, renders: [], services: [], syncs: [], unsubscribe: [] }
-  if (!allowed) return
+  orgDoc = null
+  brands = []
+
+  if (!user) {
+    $('signin').hidden = false
+    $('denied').hidden = true
+    $('app').hidden = true
+    return
+  }
+
+  let access
+  try {
+    access = await ensureDogfoodAccess({ db, user, doc, setDoc, getDoc, serverTimestamp })
+  } catch (error) {
+    console.error(error)
+    access = { allowed: false, reason: error.message }
+  }
+  const allowed = !!access.allowed
+  $('signin').hidden = allowed
+  $('denied').hidden = allowed
+  if (!allowed) {
+    $('signin').hidden = false
+    $('denied').hidden = false
+    $('app').hidden = true
+    return
+  }
+  $('app').hidden = false
+  orgId = access.orgId || DOGFOOD_ORG_ID
+
   dash.unsubscribe = [
     onSnapshot(doc(db, 'dashboard', 'account'), (snap) => {
       dash.account = snap.data() ?? null
       if (view === 'dashboard') renderDashboard()
       if (view === 'services') renderServices()
+      if (view === 'billing') renderBilling()
     }),
     onSnapshot(collection(db, 'renders'), (snap) => {
       dash.renders = snap.docs.map((d) => ({ id: d.id, ...d.data() }))
@@ -99,6 +150,25 @@ onAuthStateChanged(auth, (user) => {
       }
     }),
   ]
+  orgUnsub = onSnapshot(doc(db, 'orgs', orgId), (snap) => {
+    orgDoc = snap.exists() ? { id: snap.id, ...snap.data() } : null
+    if (view === 'billing' || view === 'dashboard') {
+      if (view === 'billing') renderBilling()
+      else renderDashboard()
+    }
+  })
+  credits.unsubscribe = onSnapshot(
+    query(collection(db, 'orgs', orgId, 'credits'), orderBy('at', 'desc'), limit(40)),
+    (snap) => {
+      credits.list = snap.docs.map((d) => ({ id: d.id, ...d.data() }))
+      if (view === 'billing') renderBilling()
+    },
+    () => { credits.list = [] },
+  )
+  brandUnsub = onSnapshot(collection(db, 'orgs', orgId, 'brands'), (snap) => {
+    brands = snap.docs.map((d) => ({ id: d.id, ...d.data() }))
+    if (view === 'connect' || view === 'schedule' || view === 'insights' || view === 'inbox') render()
+  })
   unsubscribe = onSnapshot(collection(db, 'projects'), (snap) => {
     projects = snap.docs.map((d) => ({ id: d.id, ...d.data() }))
     if (current !== SHARED && !projects.some((p) => p.id === current)) {
@@ -109,19 +179,19 @@ onAuthStateChanged(auth, (user) => {
     }
     render()
   })
-}
+})
 
 $('new-project').onclick = () => createProject()
 
 async function createProject() {
   const known = KNOWN_PROJECTS.filter((k) => !projects.some((p) => p.id === k.id))
   const pick = known.length
-    ? window.prompt(`Project id (${known.map((k) => k.id).join(', ')}, or a new id):`, known[0].id)
-    : window.prompt('New project id (lowercase, no spaces):')
+    ? window.prompt(`Brand id (${known.map((k) => k.id).join(', ')}, or a new id):`, known[0].id)
+    : window.prompt('New brand id (lowercase, no spaces):')
   if (!pick) return
   const id = pick.trim().toLowerCase().replace(/[^a-z0-9-]/g, '')
   if (!id) return alert('Need a simple id like catatsaja')
-  if (projects.some((p) => p.id === id)) return alert(`Project ${id} already exists`)
+  if (projects.some((p) => p.id === id)) return alert(`Brand ${id} already exists`)
   const name = KNOWN_PROJECTS.find((k) => k.id === id)?.name
     || window.prompt('Display name:', id) || id
   const plan = `# ${name} marketing plan\n\nRegistered from the web. Pull on the Mac with \`node shared/cloud.mjs pull ${id}\` when you want a local copy.\n`
@@ -135,6 +205,12 @@ async function createProject() {
       renders: [],
       updatedAt: serverTimestamp(),
     })
+    await setDoc(doc(db, 'orgs', orgId, 'brands', id), {
+      name,
+      projectId: id,
+      status: 'active',
+      updatedAt: serverTimestamp(),
+    }, { merge: true })
     current = id
     view = 'plan'
     remember('project', current)
@@ -155,7 +231,7 @@ async function requestSync() {
   } catch (error) {
     alert(error.message)
   }
-})
+}
 
 for (const button of document.querySelectorAll('#shared-nav [data-shared]')) {
   button.onclick = () => {
@@ -186,7 +262,7 @@ function render() {
 
   $('projects').innerHTML = projects
     .map((p) => `<button type="button" data-id="${esc(p.id)}" class="${!isShared() && p.id === current ? 'on' : ''}">${esc(p.name || p.id)}</button>`)
-    .join('') || '<p class="aside-empty">No projects yet — use + Project</p>'
+    .join('') || '<p class="aside-empty">No brands yet — use + Brand</p>'
   for (const button of $('projects').querySelectorAll('button')) {
     button.onclick = () => {
       const wasShared = isShared()
@@ -204,23 +280,33 @@ function render() {
   $('plan').hidden = view !== 'plan'
   $('posts').hidden = view !== 'posts'
   $('media').hidden = view !== 'media'
+  $('schedule').hidden = view !== 'schedule'
   $('ai').hidden = view !== 'ai'
   $('render').hidden = view !== 'render'
+  $('insights').hidden = view !== 'insights'
+  $('inbox').hidden = view !== 'inbox'
+  $('connect').hidden = view !== 'connect'
   $('screenshots').hidden = view !== 'screenshots'
   $('dashboard').hidden = view !== 'dashboard'
   $('services').hidden = view !== 'services'
+  $('billing').hidden = view !== 'billing'
   if (view === 'dashboard') renderDashboard()
   if (view === 'services') renderServices()
   if (view === 'screenshots') renderScreenshots()
+  if (view === 'billing') renderBilling()
   if (isShared()) return
 
   const project = projects.find((p) => p.id === current)
   if (!project) {
-    $('plan').innerHTML = '<p class="note">No project selected. Use <strong>+ Project</strong> to register one from the web, or pull/push from the Mac.</p>'
+    $('plan').innerHTML = '<p class="note">No brand selected. Use <strong>+ Brand</strong> to register one from the web, or pull/push from the Mac.</p>'
     $('posts').innerHTML = ''
     $('media').innerHTML = ''
+    $('schedule').innerHTML = ''
     $('ai').innerHTML = ''
     $('render').innerHTML = ''
+    $('insights').innerHTML = ''
+    $('inbox').innerHTML = ''
+    $('connect').innerHTML = ''
     aiShown = ''
     return
   }
@@ -228,7 +314,15 @@ function render() {
   watchPosts(project)
   renderMedia(project)
   watchRenders(project)
+  watchSchedule(project)
+  watchInsights(project)
+  watchInbox(project)
+  watchConnections(project)
   if (view === 'ai' && aiShown !== `${project.id}/${aiMode}`) renderAI(project)
+  if (view === 'schedule') renderSchedule(project)
+  if (view === 'insights') renderInsights(project)
+  if (view === 'inbox') renderInbox(project)
+  if (view === 'connect') renderConnect(project)
 }
 
 const EDITOR_URL = 'http://127.0.0.1:3456/'
@@ -562,7 +656,7 @@ function postCard(p, copyButton) {
     ${p.notes ? `<p class="note">${esc(p.notes)}</p>` : ''}
     ${body}
     ${links}
-    <div class="actions">${p.approved && !p.posted ? '<span class="note">The server posts approved drafts once scheduled posting is built; until then, post it by hand.</span>' : ''}<span class="grow"></span>${actions}</div>
+    <div class="actions">${p.approved && !p.posted ? '<span class="note">Approved: run <code>node cloud/posting-worker.mjs</code> once OAuth is connected, or use <strong>Schedule</strong> from Media for SaaS publish.</span>' : ''}<span class="grow"></span>${actions}</div>
   </article>`
 }
 
@@ -609,6 +703,9 @@ function renderMedia(project) {
       $('captionask').value = `Rewrite this caption:\n\n${media.find((m) => m.path === button.dataset.rewrite).text}`
     }
   }
+  for (const button of $('media').querySelectorAll('button[data-schedule]')) {
+    button.onclick = () => queueScheduleFromMedia(current, button.dataset.url, button.dataset.schedule)
+  }
 }
 
 function item(m) {
@@ -623,10 +720,13 @@ function item(m) {
   const language = name.match(/[-_.](en|id)([-_.]|$)/)?.[1]
   const copyText = m.text != null ? `<button class="small" data-text="${esc(m.path)}">Copy text</button>` : ''
   const rewrite = m.text != null && name.endsWith('.txt') ? `<button class="small" data-rewrite="${esc(m.path)}">Rewrite with AI</button>` : ''
+  const scheduleBtn = m.type === 'video' && m.url
+    ? `<button class="small" data-schedule="${esc(m.path)}" data-url="${esc(m.url)}">Schedule</button>`
+    : ''
   return `<div class="item"><div class="preview">${preview}</div><div class="info">
     <div><div class="name">${esc(name)}</div>
       <div class="meta">${language ? `<span class="lang">${language.toUpperCase()}</span>` : ''}<span>${m.type} · ${size}</span></div></div>
-    <div class="actions"><a class="button small" href="${esc(m.url)}" target="_blank" rel="noopener">Open</a>${copyText}${rewrite}</div></div></div>`
+    <div class="actions"><a class="button small" href="${esc(m.url)}" target="_blank" rel="noopener">Open</a>${copyText}${rewrite}${scheduleBtn}</div></div></div>`
 }
 
 // Render: ask the render job in the cloud (cloud/render.mjs) for a project's
@@ -677,7 +777,7 @@ function renderRenders(project) {
   $('renderform').onsubmit = (event) => {
     event.preventDefault()
     const args = action.pick.map((p, i) => renderForm.picks[i] ?? p.options[0].value ?? '').filter(Boolean)
-    addDoc(collection(db, 'renders'), { project: project.id, action: action.label, args, status: 'requested', createdAt: serverTimestamp() })
+    addDoc(collection(db, 'renders'), { project: project.id, orgId, action: action.label, args, status: 'requested', createdAt: serverTimestamp() })
       .catch((error) => alert(error.message))
   }
   for (const button of $('render').querySelectorAll('button[data-approve]')) {
@@ -1111,4 +1211,231 @@ function renderLines(project) {
       draftButton($('draftlines'), project, `Video lines: ${answer.title || 'draft'}`, body)
     })
   }
+}
+
+// —— SaaS surfaces (schedule / insights / inbox / connect / billing) ——
+
+function watchSchedule(project) {
+  if (schedule.brand === project.id) return
+  schedule.unsubscribe?.()
+  schedule = { brand: project.id, list: [], unsubscribe: null }
+  schedule.unsubscribe = onSnapshot(
+    collection(db, 'orgs', orgId, 'brands', project.id, 'scheduledPosts'),
+    (snap) => {
+      schedule.list = snap.docs.map((d) => ({ id: d.id, ...d.data() }))
+        .sort((a, b) => String(a.publishAt || '').localeCompare(String(b.publishAt || '')))
+      if (view === 'schedule') renderSchedule(project)
+    },
+    () => { schedule.list = []; if (view === 'schedule') renderSchedule(project) },
+  )
+}
+
+function watchInsights(project) {
+  if (insights.brand === project.id) return
+  insights.unsubscribe?.()
+  insights = { brand: project.id, list: [], unsubscribe: null }
+  insights.unsubscribe = onSnapshot(
+    collection(db, 'orgs', orgId, 'brands', project.id, 'insights'),
+    (snap) => {
+      insights.list = snap.docs.map((d) => ({ id: d.id, ...d.data() }))
+        .sort((a, b) => String(b.day || b.id).localeCompare(String(a.day || a.id)))
+      if (view === 'insights') renderInsights(project)
+    },
+    () => { insights.list = []; if (view === 'insights') renderInsights(project) },
+  )
+}
+
+function watchInbox(project) {
+  if (inbox.brand === project.id) return
+  inbox.unsubscribe?.()
+  inbox = { brand: project.id, list: [], unsubscribe: null }
+  inbox.unsubscribe = onSnapshot(
+    collection(db, 'orgs', orgId, 'brands', project.id, 'inbox'),
+    (snap) => {
+      inbox.list = snap.docs.map((d) => ({ id: d.id, ...d.data() }))
+      if (view === 'inbox') renderInbox(project)
+    },
+    () => { inbox.list = []; if (view === 'inbox') renderInbox(project) },
+  )
+}
+
+function watchConnections(project) {
+  if (connections.brand === project.id) return
+  connections.unsubscribe?.()
+  connections = { brand: project.id, map: {}, unsubscribe: null }
+  connections.unsubscribe = onSnapshot(
+    collection(db, 'orgs', orgId, 'brands', project.id, 'connections'),
+    (snap) => {
+      connections.map = Object.fromEntries(snap.docs.map((d) => [d.id, d.data()]))
+      if (view === 'connect') renderConnect(project)
+    },
+    () => { connections.map = {}; if (view === 'connect') renderConnect(project) },
+  )
+}
+
+async function queueScheduleFromMedia(brandId, mediaUrl, mediaPath) {
+  const when = window.prompt('Publish at (local ISO, e.g. 2026-12-23T19:00:00):', new Date(Date.now() + 3600e3).toISOString().slice(0, 19))
+  if (!when) return
+  const text = window.prompt('Default caption (per-network overrides later in Schedule):', '') ?? ''
+  try {
+    await ensureBrandStub(brandId)
+    await addDoc(collection(db, 'orgs', orgId, 'brands', brandId, 'scheduledPosts'), {
+      publishAt: when,
+      timezone: 'Asia/Jakarta',
+      text,
+      captions: Object.fromEntries(NETWORKS.map((n) => [n.id, text])),
+      media: [mediaUrl],
+      mediaPath: mediaPath || '',
+      providers: NETWORKS.map((n) => n.id),
+      autoPublish: true,
+      approvedAt: new Date().toISOString(),
+      status: 'PENDING',
+      createdAt: serverTimestamp(),
+    })
+    view = 'schedule'
+    remember('view', view)
+    render()
+  } catch (error) {
+    alert(error.message)
+  }
+}
+
+async function ensureBrandStub(brandId) {
+  const project = projects.find((p) => p.id === brandId)
+  await setDoc(doc(db, 'orgs', orgId, 'brands', brandId), {
+    name: project?.name || brandId,
+    projectId: brandId,
+    status: 'active',
+    updatedAt: serverTimestamp(),
+  }, { merge: true })
+}
+
+function renderSchedule(project) {
+  const rows = schedule.brand === project.id ? schedule.list : []
+  $('schedule').innerHTML = `
+    <div class="insights">
+      <div class="insights-hero">
+        <div>
+          <h1>Schedule</h1>
+          <p class="lede">Per-network captions and publish times for ${esc(project.name || project.id)}. Worker: <code>node cloud/posting-worker.mjs</code>.</p>
+        </div>
+      </div>
+      ${rows.length ? rows.map((s) => `
+        <article class="post">
+          <div class="post-head"><div><div class="name">${esc(s.publishAt || 'unset')}</div>
+            <div class="meta"><span>${esc(s.status || 'PENDING')}</span><span>${esc((s.providers || []).join(', '))}</span></div></div>
+            <span class="chip">${esc(s.status || 'PENDING')}</span></div>
+          <p class="note">${esc((s.text || '').slice(0, 160))}</p>
+          ${(s.media || [])[0] ? `<video src="${esc(s.media[0])}" controls playsinline preload="metadata" style="max-height:240px"></video>` : ''}
+        </article>`).join('') : emptyPanel('Nothing scheduled', 'Open <strong>Media</strong>, pick a video, press <strong>Schedule</strong>. Or migrate brands with <code>node cloud/migrate-tenancy.mjs</code>.')}
+    </div>`
+}
+
+function renderInsights(project) {
+  const rows = insights.brand === project.id ? insights.list : []
+  $('insights').innerHTML = `
+    <div class="insights">
+      <div class="insights-hero">
+        <div>
+          <h1>Insights</h1>
+          <p class="lede">Daily metrics per network (48h / 7d once APIs are connected). Refresh: <code>node cloud/insights-worker.mjs</code>.</p>
+        </div>
+      </div>
+      ${rows.length ? rows.map((day) => {
+        const nets = day.networks || {}
+        const cells = NETWORKS.map((n) => {
+          const m = nets[n.id] || {}
+          return `<li><span>${esc(n.label)}</span><strong>${esc(String(m.views ?? 0))} views</strong></li>`
+        }).join('')
+        return `<article class="metric-card"><div class="bar"><strong>${esc(day.day || day.id)}</strong>
+          <span class="chip">${esc(day.note ? 'shell' : 'live')}</span></div>
+          <ul class="breakdown">${cells}</ul>
+          ${day.note ? `<p class="note">${esc(day.note)}</p>` : ''}</article>`
+      }).join('') : emptyPanel('No insight days yet', 'Run <code>node cloud/insights-worker.mjs</code> after brands exist under the org.')}
+    </div>`
+}
+
+function renderInbox(project) {
+  const rows = inbox.brand === project.id ? inbox.list : []
+  $('inbox').innerHTML = `
+    <div class="insights">
+      <div class="insights-hero">
+        <div>
+          <h1>Inbox</h1>
+          <p class="lede">Comments and replies for ${esc(project.name || project.id)}. Sync: <code>node cloud/inbox-worker.mjs</code>.</p>
+        </div>
+      </div>
+      ${rows.length ? rows.map((t) => `
+        <article class="post" data-thread="${esc(t.id)}">
+          <div class="post-head"><div><div class="name">${esc(t.title || t.id)}</div>
+            <div class="meta"><span>${esc(t.network || '')}</span><span>${esc(t.status || '')}</span></div></div>
+            ${t.unread ? '<span class="chip warn">Unread</span>' : '<span class="chip ok">Read</span>'}</div>
+          <p class="note">${esc(t.body || '')}</p>
+          ${t.status === 'pending_oauth' ? '' : `<div class="actions"><button class="small" data-mark="${esc(t.id)}">Mark read</button></div>`}
+        </article>`).join('') : emptyPanel('Inbox empty', 'Run the inbox worker after connecting networks.')}
+    </div>`
+  for (const button of $('inbox').querySelectorAll('button[data-mark]')) {
+    button.onclick = () => updateDoc(doc(db, 'orgs', orgId, 'brands', project.id, 'inbox', button.dataset.mark), {
+      unread: false,
+      updatedAt: new Date().toISOString(),
+    }).catch((e) => alert(e.message))
+  }
+}
+
+function renderConnect(project) {
+  const map = connections.brand === project.id ? connections.map : {}
+  $('connect').innerHTML = `
+    <div class="insights">
+      <div class="insights-hero">
+        <div>
+          <h1>Connect</h1>
+          <p class="lede">OAuth status for ${esc(project.name || project.id)}. Tokens stay in Secret Manager — never in Firestore.</p>
+        </div>
+      </div>
+      <div class="grid">${NETWORKS.map((n) => {
+        const c = map[n.id] || { status: 'disconnected' }
+        return `<article class="metric-card"><div class="bar"><strong>${esc(n.label)}</strong>
+          <span class="chip ${c.status === 'connected' ? 'ok' : 'warn'}">${esc(c.status || 'disconnected')}</span></div>
+          <p class="note">${c.account ? esc(c.account) : 'Not connected'}</p>
+          <div class="actions"><button class="small" data-net="${esc(n.id)}" data-act="mark">${c.status === 'connected' ? 'Mark disconnected' : 'Mark ready for OAuth'}</button></div>
+        </article>`
+      }).join('')}</div>
+      <p class="note">Full OAuth redirect URLs land in a later deploy once Meta / TikTok / YouTube apps are approved for dogfood test users.</p>
+    </div>`
+  for (const button of $('connect').querySelectorAll('button[data-net]')) {
+    button.onclick = async () => {
+      const net = button.dataset.net
+      const cur = map[net] || {}
+      const next = cur.status === 'connected'
+        ? { status: 'disconnected', account: null }
+        : { status: 'pending_oauth', account: null, updatedAt: new Date().toISOString() }
+      try {
+        await ensureBrandStub(project.id)
+        await setDoc(doc(db, 'orgs', orgId, 'brands', project.id, 'connections', net), next, { merge: true })
+      } catch (e) { alert(e.message) }
+    }
+  }
+}
+
+function renderBilling() {
+  const bal = orgDoc?.creditBalance ?? 0
+  const signup = PUBLIC_SIGNUP ? 'open' : 'closed (dogfood)'
+  $('billing').innerHTML = `
+    <div class="insights">
+      <div class="insights-hero">
+        <div>
+          <h1>Billing</h1>
+          <p class="lede">Org <code>${esc(orgId)}</code> · plan ${esc(orgDoc?.plan || 'dogfood')} · public signup ${esc(signup)}.</p>
+        </div>
+      </div>
+      <article class="metric-card"><div class="bar"><strong>AI / render credit balance</strong></div>
+        <p class="lede">${esc(String(bal))}</p>
+        <p class="note">Ledger entries are written by cloud jobs via <code>cloud/credits.mjs</code>. Midtrans seats+credits checkout ships in M5.</p>
+      </article>
+      <h2>Recent ledger</h2>
+      ${credits.list.length
+        ? `<ul class="breakdown">${credits.list.map((e) => `<li><span>${esc(e.reason || e.id)}${e.brandId ? ` · ${esc(e.brandId)}` : ''}</span><strong>${esc(String(e.delta ?? ''))}</strong></li>`).join('')}</ul>`
+        : emptyPanel('No ledger rows', 'Paid renders and AI usage will append here once jobs call <code>recordCredit</code>.')}
+      ${BOOTSTRAP_OWNER_EMAIL ? `<p class="note">Bootstrap owner: ${esc(BOOTSTRAP_OWNER_EMAIL)}. Invites and self-serve orgs wait until M5.</p>` : ''}
+    </div>`
 }

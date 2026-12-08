@@ -1,11 +1,21 @@
 rules_version = '2';
-// Media is uploaded from the Mac (shared/cloud.mjs, through gcloud); the page only reads it.
+// Media uploaded from the Mac (shared/cloud.mjs); the page only reads it.
+// Dogfood: org member or bootstrap owner (same gate as Firestore projects).
 service firebase.storage {
   match /b/{bucket}/o {
+    function signedIn() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+    function bootstrapOwner() {
+      return signedIn() && request.auth.token.email == 'are.theman@gmail.com';
+    }
+    function dogfoodMember() {
+      return bootstrapOwner()
+        || (signedIn()
+          && firestore.exists(/databases/(default)/documents/orgs/pamer-owner/members/$(request.auth.uid)));
+    }
     match /{all=**} {
-      allow read: if request.auth != null
-        && request.auth.token.email == 'are.theman@gmail.com'
-        && request.auth.token.email_verified;
+      allow read: if dogfoodMember();
       allow write: if false;
     }
   }
