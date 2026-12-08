@@ -29,7 +29,7 @@ Kenapa meninggalkan konsep convertible/GTA: settingnya mahal dan asing buat peno
 
 ## Logline
 
-Tumpukan piring: siapa yang bakal nyuci? Libur tahun baru di rumah nenek, sinyal SOS. Pertanyaan "bisa mabar tanpa sinyal?" dijawab teriakan "NGGAK!". P1 membuktikan sebaliknya: mode pesawat, Bluetooth, duel Balok lawan sepupu, "yang kalah cuci piring". Dua sepupu lain ikut, meja jadi 4 HP. Sepupu kalah, nyuci piring, lalu mengetik "cara menang balok"… kamera kembali ke tumpukan piring, dan video berputar ke awal.
+Tumpukan piring: siapa yang bakal nyuci? Libur tahun baru di rumah nenek, sinyal SOS. Pertanyaan "bisa mabar tanpa sinyal?" dijawab teriakan "NGGAK!". P1 membuktikan sebaliknya: mode pesawat, tanpa internet, duel Balok lawan sepupu, "yang kalah cuci piring". Dua sepupu lain ikut, meja jadi 4 HP. Sepupu kalah, nyuci piring, lalu mengetik "cara menang balok"… kamera kembali ke tumpukan piring, dan video berputar ke awal.
 
 ## Cast
 
@@ -51,7 +51,7 @@ Cek warna seat di lobby room sebelum memilih baju.
 
 ## Prep teknis wajib
 
-1. **Tes mode pesawat + Bluetooth**: nyalakan mode pesawat, nyalakan lagi Bluetooth, buat room nearby Balok, pastikan tetap sync.
+1. **Tes mode pesawat, tanpa internet**: nyalakan mode pesawat, nyalakan lagi Bluetooth atau Wi‑Fi lokal (tanpa internet), buat room nearby Balok, pastikan tetap sync.
 2. **Tes 4 HP di room nearby** (P3 dan P4 join di tengah). Kalau 4 HP tidak stabil, beat 6 pakai 3 HP atau tetap 2 HP + sepupu "nonton sambil nunggu giliran".
 3. Untuk duel 2 HP: bangun posisi akhir permainan sampai satu langkah P1 memecah **2 baris**, lalu P2 tidak punya langkah (out). Chip **"Line, go again"** boleh dinyalakan.
 4. Screen recording menyala di HP P1 dan P2 selama shot gameplay. Ini bahan utama shot 5 (PiP hampir layar penuh), jadi resolusinya harus penuh.
