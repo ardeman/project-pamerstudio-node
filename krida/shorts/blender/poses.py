@@ -30,10 +30,22 @@ POSES = {
     # Phone up at the camera, showing the screen.
     "show_phone": {
         "upperarm.R": (-70, 0, -12),
-        "forearm.R": (-40, 0, 0),
+        "forearm.R": (-105, 0, 0),
+        "hand.R": (0, 180, 0),  # twist, so the screen faces the camera
         "chest": (0, 8, 0),
         "head": (0, 6, -4),
         "hands": ("open", "fist"),
+    },
+    # Phone up in the right hand, the left hand points ahead.
+    "show_point": {
+        "upperarm.R": (-70, 0, -12),
+        "forearm.R": (-105, 0, 0),
+        "hand.R": (0, 180, 0),
+        "upperarm.L": (-85, 0, 8),
+        "forearm.L": (-5, 0, 0),
+        "chest": (0, -10, 0),
+        "head": (0, -6, 0),
+        "hands": ("point", "fist"),
     },
     "laugh": {
         "head": (-16, 0, 0),
@@ -118,6 +130,21 @@ def apply(who, name, frame, face=None, **overrides):
     voxel.pose(who, frame, **pose)
     if face:
         voxel.expression(who, face, frame)
+
+
+SIT = {"thigh.L": (-90, 0, 0), "thigh.R": (-90, 0, 0), "lift": -3}
+
+
+def sit(who, name, frame, face=None, **overrides):
+    """Like `apply`, but seated on the mat."""
+    apply(who, name, frame, face, **{**SIT, **overrides})
+
+
+def talk(who, start, end, face="talk", rest="neutral", every=3):
+    """Flaps the mouth between `face` and `rest` from `start` to `end`, then rests."""
+    for n, f in enumerate(range(start, end, every)):
+        voxel.expression(who, face if n % 2 == 0 else rest, f)
+    voxel.expression(who, rest, end)
 
 
 def walk(who, start, steps=4, frames=6, stride=4, origin=(0, 0)):

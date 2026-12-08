@@ -247,6 +247,8 @@ EXPRESSIONS = {
     "laugh": ["eyes_shut", "mouth_open", "blush"],
     "shout": ["eyes_open", "brows_smirk", "mouth_open", "blush"],
     "sad": ["eyes_open", "brows_sad", "mouth_sad", "blush"],
+    "talk": ["eyes_open", "mouth_open", "blush"],
+    "talk_sad": ["eyes_open", "brows_sad", "mouth_open", "blush"],
 }
 
 # Hair styles: how low the hair comes beside the face and at the back, and extras.
