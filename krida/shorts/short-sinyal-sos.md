@@ -119,7 +119,7 @@ Unggah selang 2–3 hari selama minggu Nataru. Pertahankan hook dengan retensi 3
 ## Caption & pasca-upload
 
 **Caption:** Rumah nenek, sinyal SOS, tetap mabar. Yang kalah cuci piring 🍽️
-Krida — main bareng lewat Bluetooth, tanpa internet. krida.ardeman.com
+Krida — main bareng HP di sebelahmu, tanpa internet. krida.ardeman.com
 (IG: link di bio.)
 
 **Hashtag:** `#Krida #Balok #LiburanDiKampung #TanpaSinyal #MainBareng`

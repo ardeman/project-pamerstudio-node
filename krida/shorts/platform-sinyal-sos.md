@@ -6,8 +6,6 @@
 
 Aturan yang tetap berlaku di semua versi: caption menyebut **"tanpa internet"**, bukan "Bluetooth" (gameplay direkam lewat Wi‑Fi di simulator); hanya layar aplikasi asli; tanpa GTA, judol, taruhan uang, audio milik orang lain. Klaim yang dipakai di bawah sudah dicek ke `README.md` app Krida: main offline lewat Bluetooth atau Wi‑Fi lokal/hotspot, iOS ↔ Android, Balok 2–4 pemain, aturan game ditulis sekali di Kotlin (`shared/`), render native.
 
-> **Catatan caption skenario induk:** baris caption di `short-sinyal-sos.md` masih berbunyi "lewat Bluetooth, tanpa internet". Pakai caption di dokumen ini; baris itu perlu diubah juga.
-
 ---
 
 ## 1. Riset: beda penonton dan algoritma per platform (2026)
