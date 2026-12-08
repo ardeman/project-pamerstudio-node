@@ -135,6 +135,8 @@ The congklak game's sounds (made 2026-11-07, 487 credits in all, about 430 of th
 
 `npm start` lists Krida once `krida/menu.mjs` is present (same pattern as Catat Saja and Coba Lagi). App path: `KRIDA_APP` or `../project-krida-kmp` (`scripts/app.mjs`). Store screenshots use the shared editor at `store-screenshots/` (also in `npm start` under that name).
 
+Live-action short scripts (shoot plans, shot lists, captions) and their storyboards live in `krida/shorts/` as Markdown plus a self-contained HTML storyboard; open the `.html` in a browser.
+
 ```sh
 npm start                                   # Krida sounds + shared screenshot editor
 npm run studio                              # web + editor; Screenshots tab at :4173
