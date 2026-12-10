@@ -109,6 +109,86 @@ export const effects = {
     prompt:
       'A short warm morning village chime: two soft wooden bamboo notes rising gently like sunrise, pleasant mobile game dawn sting, no rooster, no voices, no music',
   },
+  // Werewolf moments on the village board.
+  vote: {
+    name: 'vote',
+    seconds: 0.5,
+    model: MODEL,
+    prompt:
+      'A small flat wooden token dropped once into a wooden ballot box: a short soft hollow clunk, close up, one drop only, no reverb, no voices, no music',
+  },
+  fire: {
+    name: 'fire',
+    seconds: 1.5,
+    model: MODEL,
+    prompt:
+      'A village bonfire flaring up: a short warm whoosh of flames with a few crackles, then settling, close up, no screams, no voices, no music',
+  },
+  fall: {
+    name: 'fall',
+    seconds: 0.8,
+    model: MODEL,
+    prompt:
+      'A small cartoon wooden figure toppling over onto soft grass: a short soft thud with a tiny wooden knock, gentle and playful, not violent, no voices, no music',
+  },
+  shot: {
+    name: 'shot',
+    seconds: 1,
+    model: MODEL,
+    prompt:
+      'One single old hunting rifle shot in an open village, a short crisp pop with a soft echo tail, toy-like and not harsh, one shot only, no voices, no music',
+  },
+  bell: {
+    name: 'bell',
+    seconds: 1.5,
+    model: MODEL,
+    prompt:
+      'A small village bell rung twice, warm bright bronze tone, a cheerful announcement, short decay, no voices, no music',
+  },
+  peek: {
+    name: 'peek',
+    seconds: 1,
+    model: MODEL,
+    prompt:
+      'A short soft magical shimmer, like a crystal ball glowing: gentle rising sparkle chimes, mysterious and light, mobile game reveal sound, no voices, no music',
+  },
+  // Balok: a soft rounded block set on the board, a full line breaking, no room left.
+  place: {
+    name: 'place',
+    seconds: 0.5,
+    model: MODEL,
+    prompt:
+      'A small soft rounded plastic toy block set down once on a wooden board: a short, muffled, satisfying tok, close up, one touch only, no reverb, no other sounds',
+  },
+  shatter: {
+    name: 'shatter',
+    seconds: 0.9,
+    model: MODEL,
+    prompt:
+      'A row of small toy blocks breaking apart into pieces: a quick bright crumbling crunch with a light sparkle, satisfying puzzle game line clear, no glass, no voices, no music',
+  },
+  out: {
+    name: 'out',
+    seconds: 0.9,
+    model: MODEL,
+    prompt:
+      'A short soft descending two-note wooden xylophone bloop, a friendly mobile game "no moves left" sound, not sad, no voices',
+  },
+  // Gaple: a domino tile clacking onto the line, and the tiles shuffled at a round start.
+  domino: {
+    name: 'domino',
+    seconds: 0.5,
+    model: MODEL,
+    prompt:
+      'One single domino tile placed firmly on a wooden table against another tile: a short sharp bright clack, close up, one placement only, no reverb, no other sounds',
+  },
+  shuffle: {
+    name: 'shuffle',
+    seconds: 1.5,
+    model: MODEL,
+    prompt:
+      'A set of domino tiles shuffled face down by hand on a wooden table: a short rattling clatter of tiles sliding and knocking together, close up, no voices, no music',
+  },
 }
 
 // Spoken over the game: short, punchy, cheerful (board-game announcer).
@@ -137,16 +217,33 @@ export const lines = {
   miss: 'Meleset!',
   hit: 'Kena!',
   sunk: 'Kapal tenggelam!',
-  // Werewolf phase calls (short arcade announcer).
-  night: 'Malam!',
-  dawn: 'Fajar!',
-  peaceful: 'Malam tenang!',
-  day: 'Siang!',
-  vote: 'Voting!',
-  election: 'Pemilihan!',
-  town_win: 'Desa menang!',
-  wolves_win: 'Serigala menang!',
-  you_died: 'Kamu gugur!',
+  // Werewolf narrator: short story beats, not one-word phase labels.
+  night: 'Malam tiba. Desa terlelap… serigala mulai bergerak!',
+  dawn: 'Fajar menyingsing. Mari lihat siapa yang gugur semalam!',
+  peaceful: 'Fajar menyingsing. Semalam desa aman!',
+  day: 'Siang hari. Waktunya desa berdiskusi!',
+  vote: 'Waktunya voting! Pilih siapa yang dihukum!',
+  election: 'Pemilihan kepala desa dimulai!',
+  town_win: 'Desa menang! Serigala telah dikalahkan!',
+  wolves_win: 'Serigala menang! Desa telah jatuh!',
+  you_died: 'Kamu gugur…',
+  intro: 'Selamat datang di desa. Lihat peranmu… dan jaga rahasiamu!',
+  wolves_wake: 'Serigala, bangun… pilih mangsamu malam ini.',
+  seer_wake: 'Peramal, bangun… intip satu warga.',
+  doctor_wake: 'Dokter, bangun… pilih siapa yang kamu lindungi.',
+  witch_wake: 'Penyihir, bangun… ramuanmu siap dipakai.',
+  lynched: 'Desa telah memutuskan. Satu warga dihukum!',
+  no_lynch: 'Suara terbelah. Tidak ada yang dihukum hari ini.',
+  new_head: 'Desa punya kepala desa baru!',
+  hunter_shot: 'Pemburu gugur… tapi masih sempat menembak!',
+  successor: 'Kepala desa gugur. Saatnya menunjuk pengganti!',
+  // Gaple round ends: a hand emptied ("domino") or nobody can play ("gaple").
+  domino: 'Domino! Kartu habis!',
+  gaple_block: 'Gaple! Semua buntu, hitung mata kartu!',
+  // Balok clears.
+  line_clear: 'Satu baris penuh!',
+  combo: 'Kombo!',
+  no_room: 'Tidak ada tempat lagi!',
 }
 
 // The same lines for the English app, in the same voice so the game keeps
@@ -176,15 +273,30 @@ export const linesEn = {
   miss: 'Miss!',
   hit: 'Hit!',
   sunk: 'Ship sunk!',
-  night: 'Night!',
-  dawn: 'Dawn!',
-  peaceful: 'Peaceful night!',
-  day: 'Day!',
-  vote: 'Vote!',
-  election: 'Election!',
-  town_win: 'Town wins!',
-  wolves_win: 'Wolves win!',
-  you_died: 'You died!',
+  night: 'Night falls. The village sleeps… the wolves are on the move!',
+  dawn: 'Dawn breaks. Let’s see who was taken in the night!',
+  peaceful: 'Dawn breaks. The village made it through the night!',
+  day: 'Daytime. The village gathers to talk!',
+  vote: 'Time to vote! Choose who to eliminate!',
+  election: 'The village elects a head!',
+  town_win: 'The town wins! The wolves are defeated!',
+  wolves_win: 'The wolves win! The village has fallen!',
+  you_died: 'You were eliminated…',
+  intro: 'Welcome to the village. Check your role… and keep it secret!',
+  wolves_wake: 'Werewolves, wake up… choose your prey tonight.',
+  seer_wake: 'Seer, wake up… peek at one villager.',
+  doctor_wake: 'Doctor, wake up… choose who to protect.',
+  witch_wake: 'Witch, wake up… your potions are ready.',
+  lynched: 'The village has decided. One villager is eliminated!',
+  no_lynch: 'The vote is split. No one is eliminated today.',
+  new_head: 'The village has a new head!',
+  hunter_shot: 'The hunter falls… but still gets one last shot!',
+  successor: 'The village head has fallen. Time to name a successor!',
+  domino: 'Domino! Out of tiles!',
+  gaple_block: "Gaple! Everyone's stuck. Count the pips!",
+  line_clear: 'Line clear!',
+  combo: 'Combo!',
+  no_room: 'No room left!',
 }
 
 // Background music under the menus and the board: calm enough to think over,
@@ -196,9 +308,61 @@ export const bgm = {
     'Calm, warm, loopable background music for a relaxed traditional Indonesian board game: a soft Javanese gamelan with gentle bonang and saron patterns, light kendang hand drum, a mellow bamboo flute melody now and then, steady medium-slow tempo, peaceful and friendly, no build-up, no big ending, instrumental',
 }
 
+// One loop per game, and werewolf's night / day / vote moods. The menu keeps [bgm]. All calm,
+// instrumental and steady so a move can be thought over; exported as bgm_<key>.
+const LOOP = 'steady tempo, no build-up, no big ending, loopable, instrumental, no voices'
+export const tracks = {
+  congklak: {
+    name: 'bgm-congklak',
+    seconds: 60,
+    prompt: `Gentle Sundanese kacapi suling music for a calm traditional shell board game: soft plucked kacapi zither patterns, a mellow bamboo flute, light wooden percussion, thoughtful and warm, slow, ${LOOP}`,
+  },
+  gaple: {
+    name: 'bgm-gaple',
+    seconds: 60,
+    prompt: `Relaxed Indonesian keroncong music for a friendly domino game at a night food stall: cak and cuk ukuleles strumming, a soft cello pizzicato bass, a light flute, easygoing and warm, medium-slow, ${LOOP}`,
+  },
+  ludo: {
+    name: 'bgm-ludo',
+    seconds: 60,
+    prompt: `Bright playful angklung and marimba music for a cheerful family dice game: bouncy bamboo angklung chords, light kendang hand drum, happy and friendly, medium tempo, ${LOOP}`,
+  },
+  ular_tangga: {
+    name: 'bgm-ular-tangga',
+    seconds: 60,
+    prompt: `Whimsical children's game music: playful marimba and angklung melody with soft bamboo flute, light hand claps, cute and curious, medium tempo, ${LOOP}`,
+  },
+  perang_kapal: {
+    name: 'bgm-perang-kapal',
+    seconds: 60,
+    prompt: `Light maritime adventure music for a naval strategy board game: steady kendang and low gong pulse, a bold bamboo flute melody, a hint of tension like ships at sea, focused, medium tempo, ${LOOP}`,
+  },
+  balok: {
+    name: 'bgm-balok',
+    seconds: 60,
+    prompt: `Calm focused puzzle game music: soft kalimba and saron plucks in a gentle repeating pattern, light airy pads, a soft pulse, clean and modern with a gamelan touch, medium-slow, ${LOOP}`,
+  },
+  werewolf_night: {
+    name: 'bgm-werewolf-night',
+    seconds: 60,
+    prompt: `Dark quiet night music for a village werewolf party game: low gong drones, a slow soft suling flute line, sparse muted bonang notes, mysterious and tense but not scary, slow, ${LOOP}`,
+  },
+  werewolf_day: {
+    name: 'bgm-werewolf-day',
+    seconds: 60,
+    prompt: `Warm village daytime music for a party game discussion: light kacapi plucks, gentle hand drum, a curious bamboo flute melody, slightly suspicious and playful, medium tempo, ${LOOP}`,
+  },
+  werewolf_vote: {
+    name: 'bgm-werewolf-vote',
+    seconds: 60,
+    prompt: `Suspenseful voting music for a village werewolf party game: a steady low kendang heartbeat pulse, a held low string drone, sparse tense gong hits, building suspicion without climax, medium tempo, ${LOOP}`,
+  },
+}
+
 export const make = async () => {
   const files = {}
   files.bgm = await music({ dir, ...bgm })
+  for (const [key, track] of Object.entries(tracks)) files[`bgm_${key}`] = await music({ dir, ...track })
   for (const [key, sound] of Object.entries(effects)) files[`sfx_${key}`] = await sfx({ dir, ...sound })
   // The sound model gives near-silent UI taps; the seed click doubles as one.
   files.sfx_tap = files.sfx_sow

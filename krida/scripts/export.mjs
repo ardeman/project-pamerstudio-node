@@ -28,6 +28,9 @@ const quiet = new Set([
   'sfx_hit',
   'sfx_night',
   'sfx_dawn',
+  'sfx_vote',
+  'sfx_place',
+  'sfx_domino',
 ])
 
 const files = await make()
@@ -58,10 +61,10 @@ const loop = (file, target) => {
 }
 
 for (const [key, file] of Object.entries(files)) {
-  if (key === 'bgm') {
-    loop(file, `${out}bgm.m4a`)
-    total += statSync(`${out}bgm.m4a`).size
-    console.log(`${out}bgm.m4a`)
+  if (key === 'bgm' || key.startsWith('bgm_')) {
+    loop(file, `${out}${key}.m4a`)
+    total += statSync(`${out}${key}.m4a`).size
+    console.log(`${out}${key}.m4a`)
     continue
   }
   const target = `${out}${key}.m4a`
