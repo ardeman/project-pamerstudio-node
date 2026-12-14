@@ -219,98 +219,96 @@
     ],
     "ipad": [
       {
-        "id": "s_ipad_01",
+        "id": "s_krida_ipad_t01",
         "layout": "hero",
         "label": {
-          "en": "KRIDA",
-          "id": "KRIDA"
+          "id": "KRIDA",
+          "en": "KRIDA"
         },
         "headline": {
-          "en": "Indonesian boards\nin warm 3D.",
-          "id": "Permainan Papan\nNusantara\ndalam voxel 3D."
+          "id": "Permainan papan\nNusantara\ndalam 3D.",
+          "en": "Indonesian boards\nin warm 3D."
         },
-        "screenshot": "/screenshots/apple/ipad/{locale}/01-hero.png"
+        "screenshot": "/screenshots/apple/ipad/{locale}/t01-game-ular.png"
       },
       {
-        "id": "s_ipad_02",
+        "id": "s_krida_ipad_t02",
         "layout": "two-devices",
         "label": {
-          "en": "FIVE BOARDS",
-          "id": "LIMA PAPAN"
+          "id": "ENAM PERMAINAN",
+          "en": "SIX GAMES"
         },
         "headline": {
-          "en": "Pick a board.\nPlay in 3D.",
-          "id": "Pilih\npermainan.\nMain dalam 3D."
+          "id": "Pilih permainan.\nLangsung main.",
+          "en": "Pick a board.\nStart playing."
         },
-        "screenshot": "/screenshots/apple/ipad/{locale}/02-boards-a.png",
-        "screenshotSecondary": "/screenshots/apple/ipad/{locale}/02-boards-b.png"
+        "screenshot": "/screenshots/apple/ipad/{locale}/t02a-home.png",
+        "screenshotSecondary": "/screenshots/apple/ipad/{locale}/t02b-home.png"
       },
       {
-        "id": "s_ipad_03",
-        "layout": "two-devices",
-        "label": {
-          "en": "NEARBY",
-          "id": "DEKAT"
-        },
-        "headline": {
-          "en": "Same room.\nNo internet.",
-          "id": "Satu ruangan.\nTanpa internet."
-        },
-        "screenshot": "/screenshots/apple/ipad/{locale}/03-nearby-a.png",
-        "screenshotSecondary": "/screenshots/apple/ipad/{locale}/03-nearby-b.png"
-      },
-      {
-        "id": "s_ipad_04",
+        "id": "s_krida_ipad_t03",
         "layout": "split-landscape",
         "label": {
-          "en": "ONLINE",
-          "id": "ONLINE"
+          "id": "CONGKLAK",
+          "en": "CONGKLAK"
         },
         "headline": {
-          "en": "Quick match\nin seconds.",
-          "id": "Cari lawan\ndalam hitungan detik."
+          "id": "Congklak,\nbiji demi biji.",
+          "en": "Congklak,\nseed by seed."
         },
-        "screenshot": "/screenshots/apple/ipad/{locale}/04-matchmaking.png"
+        "screenshot": "/screenshots/apple/ipad/{locale}/t03-game-congklak.png"
       },
       {
-        "id": "s_ipad_05",
+        "id": "s_krida_ipad_t04",
         "layout": "split-landscape",
         "label": {
-          "en": "REACT",
-          "id": "REAKSI"
+          "id": "DEKAT",
+          "en": "NEARBY"
         },
         "headline": {
-          "en": "Send one\nmid-game.",
-          "id": "Kirim reaksi\nsaat main."
+          "id": "Satu ruangan.\nTanpa internet.",
+          "en": "Same room.\nNo internet."
         },
-        "screenshot": "/screenshots/apple/ipad/{locale}/05-emotes.png"
+        "screenshot": "/screenshots/apple/ipad/{locale}/t04-nearby.png"
       },
       {
-        "id": "s_ipad_06",
+        "id": "s_krida_ipad_t05",
         "layout": "split-landscape",
         "label": {
-          "en": "YOU",
-          "id": "KAMU"
+          "id": "ONLINE",
+          "en": "ONLINE"
         },
         "headline": {
-          "en": "Name & avatar\nyours to set.",
-          "id": "Nama & avatar\nbisa diatur."
+          "id": "Teman jauh?\nMain online.",
+          "en": "Friends far away?\nPlay online."
         },
-        "screenshot": "/screenshots/apple/ipad/{locale}/06-profile.png"
+        "screenshot": "/screenshots/apple/ipad/{locale}/t05-online.png"
       },
       {
-        "id": "s_ipad_07",
+        "id": "s_krida_ipad_t06",
         "layout": "split-landscape",
-        "inverted": true,
         "label": {
-          "en": "AUTOPLAY",
-          "id": "AUTOPLAY"
+          "id": "LAWAN KOMPUTER",
+          "en": "VS COMPUTER"
         },
         "headline": {
-          "en": "Step away.\nPlay continues.",
-          "id": "Pergi sebentar.\nGiliran tetap jalan."
+          "id": "Ludo, ular tangga,\ngaple & lainnya.",
+          "en": "Ludo, snakes & ladders,\ngaple and more."
         },
-        "screenshot": "/screenshots/apple/ipad/{locale}/07-autopilot-dark.png"
+        "screenshot": "/screenshots/apple/ipad/{locale}/t06-game-ludo.png"
+      },
+      {
+        "id": "s_krida_ipad_t07",
+        "layout": "split-landscape",
+        "label": {
+          "id": "TOKO",
+          "en": "SHOP"
+        },
+        "headline": {
+          "id": "Hias papan\n& bidakmu.",
+          "en": "Style your board\n& pawns."
+        },
+        "screenshot": "/screenshots/apple/ipad/{locale}/t07-shop.png"
       }
     ],
     "tvos": [
@@ -493,194 +491,190 @@
     ],
     "android-7": [
       {
-        "id": "s_a7_01",
+        "id": "s_krida_android-7_t01",
         "layout": "hero",
         "label": {
-          "en": "KRIDA",
-          "id": "KRIDA"
+          "id": "KRIDA",
+          "en": "KRIDA"
         },
         "headline": {
-          "en": "Indonesian boards\nin warm 3D.",
-          "id": "Permainan Papan\nNusantara\ndalam voxel 3D."
+          "id": "Permainan papan\nNusantara\ndalam 3D.",
+          "en": "Indonesian boards\nin warm 3D."
         },
-        "screenshot": "/screenshots/android/tablet-7/{locale}/01-hero.png"
+        "screenshot": "/screenshots/android/tablet-7/{locale}/t01-game-ular.png"
       },
       {
-        "id": "s_a7_02",
+        "id": "s_krida_android-7_t02",
         "layout": "two-devices",
         "label": {
-          "en": "FIVE BOARDS",
-          "id": "LIMA PAPAN"
+          "id": "ENAM PERMAINAN",
+          "en": "SIX GAMES"
         },
         "headline": {
-          "en": "Pick a board.\nPlay in 3D.",
-          "id": "Pilih\npermainan.\nMain dalam 3D."
+          "id": "Pilih permainan.\nLangsung main.",
+          "en": "Pick a board.\nStart playing."
         },
-        "screenshot": "/screenshots/android/tablet-7/{locale}/02-boards-a.png",
-        "screenshotSecondary": "/screenshots/android/tablet-7/{locale}/02-boards-b.png"
+        "screenshot": "/screenshots/android/tablet-7/{locale}/t02a-home.png",
+        "screenshotSecondary": "/screenshots/android/tablet-7/{locale}/t02b-home.png"
       },
       {
-        "id": "s_a7_03",
-        "layout": "two-devices",
-        "label": {
-          "en": "NEARBY",
-          "id": "DEKAT"
-        },
-        "headline": {
-          "en": "Same room.\nNo internet.",
-          "id": "Satu ruangan.\nTanpa internet."
-        },
-        "screenshot": "/screenshots/android/tablet-7/{locale}/03-nearby-a.png",
-        "screenshotSecondary": "/screenshots/android/tablet-7/{locale}/03-nearby-b.png"
-      },
-      {
-        "id": "s_a7_04",
+        "id": "s_krida_android-7_t03",
         "layout": "split-landscape",
         "label": {
-          "en": "ONLINE",
-          "id": "ONLINE"
+          "id": "CONGKLAK",
+          "en": "CONGKLAK"
         },
         "headline": {
-          "en": "Quick match\nin seconds.",
-          "id": "Cari lawan\ndalam hitungan detik."
+          "id": "Congklak,\nbiji demi biji.",
+          "en": "Congklak,\nseed by seed."
         },
-        "screenshot": "/screenshots/android/tablet-7/{locale}/04-matchmaking.png"
+        "screenshot": "/screenshots/android/tablet-7/{locale}/t03-game-congklak.png"
       },
       {
-        "id": "s_a7_05",
+        "id": "s_krida_android-7_t04",
         "layout": "split-landscape",
         "label": {
-          "en": "REACT",
-          "id": "REAKSI"
+          "id": "DEKAT",
+          "en": "NEARBY"
         },
         "headline": {
-          "en": "Send one\nmid-game.",
-          "id": "Kirim reaksi\nsaat main."
+          "id": "Satu ruangan.\nTanpa internet.",
+          "en": "Same room.\nNo internet."
         },
-        "screenshot": "/screenshots/android/tablet-7/{locale}/05-emotes.png"
+        "screenshot": "/screenshots/android/tablet-7/{locale}/t04-nearby.png"
       },
       {
-        "id": "s_a7_06",
+        "id": "s_krida_android-7_t05",
         "layout": "split-landscape",
         "label": {
-          "en": "YOU",
-          "id": "KAMU"
+          "id": "ONLINE",
+          "en": "ONLINE"
         },
         "headline": {
-          "en": "Name & avatar\nyours to set.",
-          "id": "Nama & avatar\nbisa diatur."
+          "id": "Teman jauh?\nMain online.",
+          "en": "Friends far away?\nPlay online."
         },
-        "screenshot": "/screenshots/android/tablet-7/{locale}/06-profile.png"
+        "screenshot": "/screenshots/android/tablet-7/{locale}/t05-online.png"
       },
       {
-        "id": "s_a7_07",
+        "id": "s_krida_android-7_t06",
         "layout": "split-landscape",
-        "inverted": true,
         "label": {
-          "en": "AUTOPLAY",
-          "id": "AUTOPLAY"
+          "id": "LAWAN KOMPUTER",
+          "en": "VS COMPUTER"
         },
         "headline": {
-          "en": "Step away.\nPlay continues.",
-          "id": "Pergi sebentar.\nGiliran tetap jalan."
+          "id": "Ludo, ular tangga,\ngaple & lainnya.",
+          "en": "Ludo, snakes & ladders,\ngaple and more."
         },
-        "screenshot": "/screenshots/android/tablet-7/{locale}/07-autopilot-dark.png"
+        "screenshot": "/screenshots/android/tablet-7/{locale}/t06-game-ludo.png"
+      },
+      {
+        "id": "s_krida_android-7_t07",
+        "layout": "split-landscape",
+        "label": {
+          "id": "TOKO",
+          "en": "SHOP"
+        },
+        "headline": {
+          "id": "Hias papan\n& bidakmu.",
+          "en": "Style your board\n& pawns."
+        },
+        "screenshot": "/screenshots/android/tablet-7/{locale}/t07-shop.png"
       }
     ],
     "android-10": [
       {
-        "id": "s_a10_01",
+        "id": "s_krida_android-10_t01",
         "layout": "hero",
         "label": {
-          "en": "KRIDA",
-          "id": "KRIDA"
+          "id": "KRIDA",
+          "en": "KRIDA"
         },
         "headline": {
-          "en": "Indonesian boards\nin warm 3D.",
-          "id": "Permainan Papan\nNusantara\ndalam voxel 3D."
+          "id": "Permainan papan\nNusantara\ndalam 3D.",
+          "en": "Indonesian boards\nin warm 3D."
         },
-        "screenshot": "/screenshots/android/tablet-10/{locale}/01-hero.png"
+        "screenshot": "/screenshots/android/tablet-10/{locale}/t01-game-ular.png"
       },
       {
-        "id": "s_a10_02",
+        "id": "s_krida_android-10_t02",
         "layout": "two-devices",
         "label": {
-          "en": "FIVE BOARDS",
-          "id": "LIMA PAPAN"
+          "id": "ENAM PERMAINAN",
+          "en": "SIX GAMES"
         },
         "headline": {
-          "en": "Pick a board.\nPlay in 3D.",
-          "id": "Pilih\npermainan.\nMain dalam 3D."
+          "id": "Pilih permainan.\nLangsung main.",
+          "en": "Pick a board.\nStart playing."
         },
-        "screenshot": "/screenshots/android/tablet-10/{locale}/02-boards-a.png",
-        "screenshotSecondary": "/screenshots/android/tablet-10/{locale}/02-boards-b.png"
+        "screenshot": "/screenshots/android/tablet-10/{locale}/t02a-home.png",
+        "screenshotSecondary": "/screenshots/android/tablet-10/{locale}/t02b-home.png"
       },
       {
-        "id": "s_a10_03",
-        "layout": "two-devices",
-        "label": {
-          "en": "NEARBY",
-          "id": "DEKAT"
-        },
-        "headline": {
-          "en": "Same room.\nNo internet.",
-          "id": "Satu ruangan.\nTanpa internet."
-        },
-        "screenshot": "/screenshots/android/tablet-10/{locale}/03-nearby-a.png",
-        "screenshotSecondary": "/screenshots/android/tablet-10/{locale}/03-nearby-b.png"
-      },
-      {
-        "id": "s_a10_04",
+        "id": "s_krida_android-10_t03",
         "layout": "split-landscape",
         "label": {
-          "en": "ONLINE",
-          "id": "ONLINE"
+          "id": "CONGKLAK",
+          "en": "CONGKLAK"
         },
         "headline": {
-          "en": "Quick match\nin seconds.",
-          "id": "Cari lawan\ndalam hitungan detik."
+          "id": "Congklak,\nbiji demi biji.",
+          "en": "Congklak,\nseed by seed."
         },
-        "screenshot": "/screenshots/android/tablet-10/{locale}/04-matchmaking.png"
+        "screenshot": "/screenshots/android/tablet-10/{locale}/t03-game-congklak.png"
       },
       {
-        "id": "s_a10_05",
+        "id": "s_krida_android-10_t04",
         "layout": "split-landscape",
         "label": {
-          "en": "REACT",
-          "id": "REAKSI"
+          "id": "DEKAT",
+          "en": "NEARBY"
         },
         "headline": {
-          "en": "Send one\nmid-game.",
-          "id": "Kirim reaksi\nsaat main."
+          "id": "Satu ruangan.\nTanpa internet.",
+          "en": "Same room.\nNo internet."
         },
-        "screenshot": "/screenshots/android/tablet-10/{locale}/05-emotes.png"
+        "screenshot": "/screenshots/android/tablet-10/{locale}/t04-nearby.png"
       },
       {
-        "id": "s_a10_06",
+        "id": "s_krida_android-10_t05",
         "layout": "split-landscape",
         "label": {
-          "en": "YOU",
-          "id": "KAMU"
+          "id": "ONLINE",
+          "en": "ONLINE"
         },
         "headline": {
-          "en": "Name & avatar\nyours to set.",
-          "id": "Nama & avatar\nbisa diatur."
+          "id": "Teman jauh?\nMain online.",
+          "en": "Friends far away?\nPlay online."
         },
-        "screenshot": "/screenshots/android/tablet-10/{locale}/06-profile.png"
+        "screenshot": "/screenshots/android/tablet-10/{locale}/t05-online.png"
       },
       {
-        "id": "s_a10_07",
+        "id": "s_krida_android-10_t06",
         "layout": "split-landscape",
-        "inverted": true,
         "label": {
-          "en": "AUTOPLAY",
-          "id": "AUTOPLAY"
+          "id": "LAWAN KOMPUTER",
+          "en": "VS COMPUTER"
         },
         "headline": {
-          "en": "Step away.\nPlay continues.",
-          "id": "Pergi sebentar.\nGiliran tetap jalan."
+          "id": "Ludo, ular tangga,\ngaple & lainnya.",
+          "en": "Ludo, snakes & ladders,\ngaple and more."
         },
-        "screenshot": "/screenshots/android/tablet-10/{locale}/07-autopilot-dark.png"
+        "screenshot": "/screenshots/android/tablet-10/{locale}/t06-game-ludo.png"
+      },
+      {
+        "id": "s_krida_android-10_t07",
+        "layout": "split-landscape",
+        "label": {
+          "id": "TOKO",
+          "en": "SHOP"
+        },
+        "headline": {
+          "id": "Hias papan\n& bidakmu.",
+          "en": "Style your board\n& pawns."
+        },
+        "screenshot": "/screenshots/android/tablet-10/{locale}/t07-shop.png"
       }
     ],
     "feature-graphic": [
@@ -695,211 +689,200 @@
           "en": "Traditional games. Warm 3D.",
           "id": "Permainan tradisional. Voxel 3D."
         },
-        "screenshot": "/screenshots/android/tablet-10/{locale}/01-hero.png",
-        "screenshotSecondary": "/screenshots/android/phone/{locale}/01-hero.png"
+        "screenshot": "/screenshots/android/tablet-10/{locale}/t02a-home.png",
+        "screenshotSecondary": "/screenshots/android/phone/{locale}/p01-game-ular.png"
       }
     ],
     "duo-outer": [],
     "duo-outer-landscape": [
       {
-        "id": "s_duo_ol_01",
+        "id": "s_krida_duo-outer-landscape_t01",
         "layout": "hero",
         "label": {
-          "en": "KRIDA",
-          "id": "KRIDA"
+          "id": "KRIDA",
+          "en": "KRIDA"
         },
         "headline": {
-          "en": "Indonesian boards\nin warm 3D.",
-          "id": "Permainan Papan\nNusantara\ndalam voxel 3D."
+          "id": "Permainan papan\nNusantara\ndalam 3D.",
+          "en": "Indonesian boards\nin warm 3D."
         },
-        "screenshot": "/screenshots/apple/duo-outer/{locale}/01-hero.png",
-        "bezelRotation": 0
+        "screenshot": "/screenshots/apple/duo-outer/{locale}/t01-game-ular.png"
       },
       {
-        "id": "s_duo_ol_02",
+        "id": "s_krida_duo-outer-landscape_t02",
         "layout": "two-devices",
         "label": {
-          "en": "FIVE BOARDS",
-          "id": "LIMA PAPAN"
+          "id": "ENAM PERMAINAN",
+          "en": "SIX GAMES"
         },
         "headline": {
-          "en": "Pick a board.\nPlay in 3D.",
-          "id": "Pilih\npermainan.\nMain dalam 3D."
+          "id": "Pilih permainan.\nLangsung main.",
+          "en": "Pick a board.\nStart playing."
         },
-        "screenshot": "/screenshots/apple/duo-outer/{locale}/02-boards-a.png",
-        "screenshotSecondary": "/screenshots/apple/duo-inner/{locale}/02-boards-b.png",
+        "screenshot": "/screenshots/apple/duo-outer/{locale}/t02a-home.png",
+        "screenshotSecondary": "/screenshots/apple/duo-inner/{locale}/t02b-home.png",
         "bezelRotation": 0
       },
       {
-        "id": "s_duo_ol_03",
-        "layout": "two-devices",
-        "label": {
-          "en": "NEARBY",
-          "id": "DEKAT"
-        },
-        "headline": {
-          "en": "Same room.\nNo internet.",
-          "id": "Satu ruangan.\nTanpa internet."
-        },
-        "screenshot": "/screenshots/apple/duo-outer/{locale}/03-nearby-a.png",
-        "screenshotSecondary": "/screenshots/apple/duo-inner/{locale}/03-nearby-b.png",
-        "bezelRotation": 180
-      },
-      {
-        "id": "s_duo_ol_04",
+        "id": "s_krida_duo-outer-landscape_t03",
         "layout": "split-landscape",
         "label": {
-          "en": "ONLINE",
-          "id": "ONLINE"
+          "id": "CONGKLAK",
+          "en": "CONGKLAK"
         },
         "headline": {
-          "en": "Quick match\nin seconds.",
-          "id": "Cari lawan\ndalam hitungan detik."
+          "id": "Congklak,\nbiji demi biji.",
+          "en": "Congklak,\nseed by seed."
         },
-        "screenshot": "/screenshots/apple/duo-outer/{locale}/04-matchmaking.png",
-        "bezelRotation": 0
+        "screenshot": "/screenshots/apple/duo-outer/{locale}/t03-game-congklak.png"
       },
       {
-        "id": "s_duo_ol_05",
+        "id": "s_krida_duo-outer-landscape_t04",
         "layout": "split-landscape",
         "label": {
-          "en": "REACT",
-          "id": "REAKSI"
+          "id": "DEKAT",
+          "en": "NEARBY"
         },
         "headline": {
-          "en": "Send one\nmid-game.",
-          "id": "Kirim reaksi\nsaat main."
+          "id": "Satu ruangan.\nTanpa internet.",
+          "en": "Same room.\nNo internet."
         },
-        "screenshot": "/screenshots/apple/duo-outer/{locale}/05-emotes.png",
-        "bezelRotation": 0
+        "screenshot": "/screenshots/apple/duo-outer/{locale}/t04-nearby.png"
       },
       {
-        "id": "s_duo_ol_06",
+        "id": "s_krida_duo-outer-landscape_t05",
         "layout": "split-landscape",
         "label": {
-          "en": "YOU",
-          "id": "KAMU"
+          "id": "ONLINE",
+          "en": "ONLINE"
         },
         "headline": {
-          "en": "Name & avatar\nyours to set.",
-          "id": "Nama & avatar\nbisa diatur."
+          "id": "Teman jauh?\nMain online.",
+          "en": "Friends far away?\nPlay online."
         },
-        "screenshot": "/screenshots/apple/duo-outer/{locale}/06-profile.png",
-        "bezelRotation": 0
+        "screenshot": "/screenshots/apple/duo-outer/{locale}/t05-online.png"
       },
       {
-        "id": "s_duo_ol_07",
+        "id": "s_krida_duo-outer-landscape_t06",
         "layout": "split-landscape",
-        "inverted": true,
         "label": {
-          "en": "AUTOPLAY",
-          "id": "AUTOPLAY"
+          "id": "LAWAN KOMPUTER",
+          "en": "VS COMPUTER"
         },
         "headline": {
-          "en": "Step away.\nPlay continues.",
-          "id": "Pergi sebentar.\nGiliran tetap jalan."
+          "id": "Ludo, ular tangga,\ngaple & lainnya.",
+          "en": "Ludo, snakes & ladders,\ngaple and more."
         },
-        "screenshot": "/screenshots/apple/duo-outer/{locale}/07-autopilot-dark.png",
-        "bezelRotation": 0
+        "screenshot": "/screenshots/apple/duo-outer/{locale}/t06-game-ludo.png"
+      },
+      {
+        "id": "s_krida_duo-outer-landscape_t07",
+        "layout": "split-landscape",
+        "label": {
+          "id": "TOKO",
+          "en": "SHOP"
+        },
+        "headline": {
+          "id": "Hias papan\n& bidakmu.",
+          "en": "Style your board\n& pawns."
+        },
+        "screenshot": "/screenshots/apple/duo-outer/{locale}/t07-shop.png"
       }
     ],
     "duo-inner": [],
     "duo-inner-landscape": [
       {
-        "id": "s_duo_il_01",
+        "id": "s_krida_duo-inner-landscape_t01",
         "layout": "hero",
         "label": {
-          "en": "KRIDA",
-          "id": "KRIDA"
+          "id": "KRIDA",
+          "en": "KRIDA"
         },
         "headline": {
-          "en": "Indonesian boards\nin warm 3D.",
-          "id": "Permainan Papan\nNusantara\ndalam voxel 3D."
+          "id": "Permainan papan\nNusantara\ndalam 3D.",
+          "en": "Indonesian boards\nin warm 3D."
         },
-        "screenshot": "/screenshots/apple/duo-inner/{locale}/01-hero.png"
+        "screenshot": "/screenshots/apple/duo-inner/{locale}/t01-game-ular.png"
       },
       {
-        "id": "s_duo_il_02",
+        "id": "s_krida_duo-inner-landscape_t02",
         "layout": "two-devices",
         "label": {
-          "en": "FIVE BOARDS",
-          "id": "LIMA PAPAN"
+          "id": "ENAM PERMAINAN",
+          "en": "SIX GAMES"
         },
         "headline": {
-          "en": "Pick a board.\nPlay in 3D.",
-          "id": "Pilih\npermainan.\nMain dalam 3D."
+          "id": "Pilih permainan.\nLangsung main.",
+          "en": "Pick a board.\nStart playing."
         },
-        "screenshot": "/screenshots/apple/duo-inner/{locale}/02-boards-a.png",
-        "screenshotSecondary": "/screenshots/apple/duo-outer/{locale}/02-boards-b.png",
+        "screenshot": "/screenshots/apple/duo-inner/{locale}/t02a-home.png",
+        "screenshotSecondary": "/screenshots/apple/duo-outer/{locale}/t02b-home.png",
         "secondaryBezelRotation": 0
       },
       {
-        "id": "s_duo_il_03",
-        "layout": "two-devices",
-        "label": {
-          "en": "NEARBY",
-          "id": "DEKAT"
-        },
-        "headline": {
-          "en": "Same room.\nNo internet.",
-          "id": "Satu ruangan.\nTanpa internet."
-        },
-        "screenshot": "/screenshots/apple/duo-inner/{locale}/03-nearby-a.png",
-        "screenshotSecondary": "/screenshots/apple/duo-outer/{locale}/03-nearby-b.png",
-        "secondaryBezelRotation": 180
-      },
-      {
-        "id": "s_duo_il_04",
+        "id": "s_krida_duo-inner-landscape_t03",
         "layout": "split-landscape",
         "label": {
-          "en": "ONLINE",
-          "id": "ONLINE"
+          "id": "CONGKLAK",
+          "en": "CONGKLAK"
         },
         "headline": {
-          "en": "Quick match\nin seconds.",
-          "id": "Cari lawan\ndalam hitungan detik."
+          "id": "Congklak,\nbiji demi biji.",
+          "en": "Congklak,\nseed by seed."
         },
-        "screenshot": "/screenshots/apple/duo-inner/{locale}/04-matchmaking.png"
+        "screenshot": "/screenshots/apple/duo-inner/{locale}/t03-game-congklak.png"
       },
       {
-        "id": "s_duo_il_05",
+        "id": "s_krida_duo-inner-landscape_t04",
         "layout": "split-landscape",
         "label": {
-          "en": "REACT",
-          "id": "REAKSI"
+          "id": "DEKAT",
+          "en": "NEARBY"
         },
         "headline": {
-          "en": "Send one\nmid-game.",
-          "id": "Kirim reaksi\nsaat main."
+          "id": "Satu ruangan.\nTanpa internet.",
+          "en": "Same room.\nNo internet."
         },
-        "screenshot": "/screenshots/apple/duo-inner/{locale}/05-emotes.png"
+        "screenshot": "/screenshots/apple/duo-inner/{locale}/t04-nearby.png"
       },
       {
-        "id": "s_duo_il_06",
+        "id": "s_krida_duo-inner-landscape_t05",
         "layout": "split-landscape",
         "label": {
-          "en": "YOU",
-          "id": "KAMU"
+          "id": "ONLINE",
+          "en": "ONLINE"
         },
         "headline": {
-          "en": "Name & avatar\nyours to set.",
-          "id": "Nama & avatar\nbisa diatur."
+          "id": "Teman jauh?\nMain online.",
+          "en": "Friends far away?\nPlay online."
         },
-        "screenshot": "/screenshots/apple/duo-inner/{locale}/06-profile.png"
+        "screenshot": "/screenshots/apple/duo-inner/{locale}/t05-online.png"
       },
       {
-        "id": "s_duo_il_07",
+        "id": "s_krida_duo-inner-landscape_t06",
         "layout": "split-landscape",
-        "inverted": true,
         "label": {
-          "en": "AUTOPLAY",
-          "id": "AUTOPLAY"
+          "id": "LAWAN KOMPUTER",
+          "en": "VS COMPUTER"
         },
         "headline": {
-          "en": "Step away.\nPlay continues.",
-          "id": "Pergi sebentar.\nGiliran tetap jalan."
+          "id": "Ludo, ular tangga,\ngaple & lainnya.",
+          "en": "Ludo, snakes & ladders,\ngaple and more."
         },
-        "screenshot": "/screenshots/apple/duo-inner/{locale}/07-autopilot-dark.png"
+        "screenshot": "/screenshots/apple/duo-inner/{locale}/t06-game-ludo.png"
+      },
+      {
+        "id": "s_krida_duo-inner-landscape_t07",
+        "layout": "split-landscape",
+        "label": {
+          "id": "TOKO",
+          "en": "SHOP"
+        },
+        "headline": {
+          "id": "Hias papan\n& bidakmu.",
+          "en": "Style your board\n& pawns."
+        },
+        "screenshot": "/screenshots/apple/duo-inner/{locale}/t07-shop.png"
       }
     ],
     "creative-universal": [
