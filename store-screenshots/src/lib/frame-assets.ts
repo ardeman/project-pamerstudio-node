@@ -23,6 +23,8 @@ export const FRAME_FILES = [
   "duo-outer-landscape",
   "duo-inner-portrait",
   "duo-inner-landscape",
+  // Pixel 10 Pro, from Android Studio's device art (back.webp with mask.webp at 59,60).
+  "pixel-portrait",
 ] as const;
 export type FrameFile = (typeof FRAME_FILES)[number];
 
@@ -147,7 +149,7 @@ const BUILT_IN_FRAMES: Record<Exclude<Device, DuoDevice>, BuiltInFrame | Record<
   // above or below it on the 16:10 canvas.
   mac: { aspect: FRAME_ASPECT.mac, fit: { height: 0.58, clamp: 0.86, smallClamp: 0.46 }, bezel: "mac", fillFromTop: true },
   android: {
-    portrait: { aspect: FRAME_ASPECT.android, sizedAs: FRAME_ASPECT.iphone, fit: PHONE_FIT },
+    portrait: { aspect: FRAME_ASPECT.android, sizedAs: FRAME_ASPECT.iphone, fit: PHONE_FIT, bezel: "pixel-portrait" },
     landscape: { aspect: FRAME_ASPECT.androidLandscape, sizedAs: FRAME_ASPECT.iphoneLandscape, fit: PHONE_LANDSCAPE_FIT },
   },
   "android-7": TABLET_FRAME,

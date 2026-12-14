@@ -4,6 +4,7 @@
  * Requires the editor on :3456 (`npm run dev -- -p 3456`).
  *
  *   node scripts/export-krida-asc.mjs
+ *   ORIENTATION=portrait DEVICES=iphone,android node scripts/export-krida-asc.mjs
  */
 import { chromium } from "playwright";
 import { mkdir } from "node:fs/promises";
@@ -13,7 +14,8 @@ import { fileURLToPath } from "node:url";
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = join(ROOT, "../../project-krida-kmp/.tmp/pamer-exports");
 const BASE = process.env.EDITOR_URL || "http://localhost:3456";
-const DEVICES = [
+const ORIENTATION = process.env.ORIENTATION || "landscape";
+const DEVICES = process.env.DEVICES ? process.env.DEVICES.split(",") : [
   "iphone",
   "ipad",
   "duo-outer-landscape",
@@ -40,7 +42,7 @@ async function saveState(page, state) {
 async function exportDevice(page, device) {
   const state = await loadState(page);
   state.device = device;
-  state.orientation = "landscape";
+  state.orientation = ORIENTATION;
   await saveState(page, state);
   await page.goto(`${BASE}/`, { waitUntil: "networkidle", timeout: 120_000 });
   const exportBtn = page.getByRole("button", { name: "Export bundle", exact: true });
